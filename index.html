@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdul Wahid — AI/ML Developer</title>
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-icon.png">
 <meta name="description" content="Abdul Wahid builds explainable ML systems, honest evaluation, and the software around them. BS Artificial Intelligence, COMSATS Attock.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,6 +181,194 @@ body.loaded .scroll-cue{opacity:1}
   font-size:3.25rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1;white-space:nowrap}
 .marquee-track .dot{margin-inline:2rem;width:.625rem;height:.625rem;border-radius:9999px;background:var(--accent);flex:none}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== main-portfolio concepts: logo, sliding window, details, footer, pages ===== */
+.logo-mark{height:1.9rem;width:auto;display:block;color:#fff;transition:color 300ms ease}
+.logo:hover .logo-mark{color:var(--accent)}
+.logo .badge{display:none}
+.nav-links a.active{color:#fff}
+.nav-links a.active::after{width:100%}
+.work .plate-link{display:block;cursor:pointer}
+.work h3 a{color:inherit;text-decoration:none}
+.work h3 a:hover{color:var(--accent)}
+.detail-btn{margin-top:1rem;display:inline-flex;align-items:center;gap:.5rem;min-height:max(2.75rem,44px);
+  padding:.55rem 1.1rem;border:1px dashed var(--line-strong);border-radius:9999px;color:var(--foreground);
+  font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;background:none;cursor:pointer;
+  transition:border-color 300ms ease,color 300ms ease,transform 300ms var(--ease-expo)}
+.detail-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+/* sliding window (project-hscroll concept) */
+.hs-head{padding:var(--section) var(--gutter) 0}
+.hs-section{position:relative}
+.hs-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hs-progress{position:absolute;top:5.5rem;left:var(--gutter);right:var(--gutter);height:2px;background:var(--line);z-index:3}
+.hs-progress span{display:block;height:100%;width:0;background:var(--accent)}
+.hs-track{display:flex;will-change:transform}
+.hs-panel{position:relative;flex:0 0 100vw;width:100vw;padding:0 var(--gutter);display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.hs-word{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-display);
+  font-size:clamp(4rem,14vw,13rem);text-transform:uppercase;line-height:.85;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px rgba(243,241,234,.14);pointer-events:none;user-select:none}
+.hs-shot{position:relative;z-index:1;width:min(34rem,86vw);aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.hs-shot img{width:100%;height:100%;object-fit:cover;object-position:top;filter:none;transition:transform 700ms var(--ease-expo)}
+.hs-shot:hover img{transform:scale(1.04)}
+.hs-noshot{display:grid;place-items:center;gap:.5rem;font-family:var(--font-display);font-size:2rem;text-transform:uppercase;color:var(--muted)}
+.hs-noshot small{font-family:var(--font-sans);font-size:.75rem;letter-spacing:.18em}
+.hs-name{position:relative;z-index:1;margin-top:2rem;font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,5vw,3.75rem);line-height:1}
+.hs-name a{color:inherit;text-decoration:none}.hs-name a:hover{color:var(--accent)}
+.hs-summary{position:relative;z-index:1;margin-top:1rem;max-width:58ch;color:var(--muted);line-height:1.6;font-size:1rem;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hs-tags{position:relative;z-index:1;margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.hs-tags .tag{border:1px dashed var(--line-strong);border-radius:9999px;padding:.3rem .8rem;font-size:.75rem;letter-spacing:.08em;color:var(--muted)}
+.hs-links{position:relative;z-index:1;margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;align-items:center}
+.hs-count{position:absolute;bottom:2rem;right:var(--gutter);font-family:var(--font-serif);font-style:italic;color:var(--muted);z-index:2}
+.hs-hint{position:absolute;bottom:2rem;left:var(--gutter);font-size:.75rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted);z-index:2}
+.all-projects-cta{padding:3rem var(--gutter) var(--section);text-align:center}
+.all-projects-cta a{display:inline-flex;align-items:center;gap:.75rem;min-height:max(2.75rem,44px);padding:.9rem 2rem;
+  border:1px solid var(--accent);border-radius:9999px;color:var(--accent);text-decoration:none;font-weight:600;
+  text-transform:uppercase;letter-spacing:.16em;font-size:.875rem;transition:background 300ms ease,color 300ms ease,transform 300ms var(--ease-expo)}
+.all-projects-cta a:hover{background:var(--accent);color:#08080a;transform:translateY(-2px)}
+@media(max-width:767px){
+  .hs-sticky{position:static;height:auto;overflow:visible;padding:2rem 0}
+  .hs-track{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1rem}
+  .hs-track::-webkit-scrollbar{display:none}
+  .hs-panel{flex-basis:88vw;width:88vw;scroll-snap-align:center;padding:0 1rem}
+  .hs-progress{display:none}.hs-count{position:static;margin-top:1.5rem}.hs-hint{position:static;margin:0 auto 1rem;text-align:center}
+  .hs-word{font-size:22vw}
+}
+/* detail modal */
+#pmodal{position:fixed;inset:0;z-index:80;visibility:hidden}
+#pmodal .scrim{position:absolute;inset:0;background:rgba(4,4,6,.78);opacity:0;transition:opacity 400ms ease}
+#pmodal .sheet{position:absolute;inset-inline:0;bottom:0;max-height:92svh;overflow-y:auto;background:#0d0d0f;
+  border-top:2px solid var(--accent);padding:2.5rem var(--gutter) 4rem;transform:translateY(102%);
+  transition:transform 600ms cubic-bezier(.22,1,.36,1)}
+@media(min-width:1024px){#pmodal .sheet{inset:4svh var(--gutter);border:1px solid var(--line-strong);border-top:2px solid var(--accent)}}
+#pmodal.open{visibility:visible}#pmodal.open .scrim{opacity:1}#pmodal.open .sheet{transform:none}
+.pm-close{position:sticky;top:0;float:right;min-height:max(2.75rem,44px);padding:.5rem 1.1rem;border:1px dashed var(--line-strong);
+  border-radius:9999px;background:#0d0d0f;color:var(--foreground);cursor:pointer;text-transform:uppercase;letter-spacing:.16em;font-size:.8125rem;font-weight:600}
+.pm-close:hover{border-color:var(--accent);color:var(--accent)}
+.pm-kind{color:var(--accent);text-transform:uppercase;letter-spacing:.22em;font-size:.8125rem;font-weight:600}
+.pm-title{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(2.5rem,7vw,5.5rem);line-height:.95;margin-top:.75rem}
+.pm-summary{margin-top:1.25rem;max-width:70ch;font-size:1.125rem;line-height:1.65;color:var(--foreground)}
+.pm-grid{margin-top:2.5rem;display:grid;gap:2.5rem}
+@media(min-width:1024px){.pm-grid{grid-template-columns:1fr 1fr}}
+.pm-sec{border-top:1px dashed var(--line-strong);padding-top:1.25rem}
+.pm-sec h4{font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--accent);margin-bottom:1rem}
+.pm-sec p,.pm-sec li{color:var(--muted);line-height:1.65}
+.pm-sec ul{list-style:none}.pm-sec li{padding:.4rem 0;border-bottom:1px dashed var(--line)}
+.pm-sec li strong{color:var(--foreground)}
+.pm-ev{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px dashed var(--line)}
+.pm-ev b{color:var(--foreground);text-align:right}.pm-ev span{color:var(--muted)}
+.pm-stack{display:flex;flex-wrap:wrap;gap:.5rem}
+.pm-actions{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap}
+/* footer (main-portfolio concept, dark/orange) */
+footer{padding-top:var(--section)}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.round-arrow{display:grid;place-items:center;width:3.625rem;height:3.625rem;flex-shrink:0;border-radius:50%;
+  background:var(--accent);color:#08080a;font-size:1.5rem;text-decoration:none;transition:transform 300ms var(--ease-expo)}
+.round-arrow:hover{transform:rotate(45deg)}
+.footer-bottom{margin-top:3rem;border-top:1px dashed var(--line-strong);padding:1.5rem 0;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;color:var(--muted);font-size:.875rem}
+.footer-bottom .note{margin-left:auto}
+.footer-bottom .flinks{display:flex;gap:1.25rem;flex-wrap:wrap}
+.footer-bottom a{color:var(--muted);text-decoration:none;min-height:max(2.75rem,44px);display:inline-flex;align-items:center}
+.footer-bottom a:hover{color:var(--accent)}
+.footer-wordmark{overflow:hidden;padding:2.5rem 0 1.5rem;text-align:center;font-family:var(--font-display);
+  font-size:clamp(3.5rem,13.5vw,15rem);line-height:.9;white-space:nowrap;color:rgba(243,241,234,.12);user-select:none}
+.wm-letter{display:inline-block;overflow:hidden;vertical-align:top}
+.wm-letter-in{display:inline-block;transform:translateY(110%);transition:transform 700ms var(--ease-expo)}
+.footer-wordmark.in-view .wm-letter-in{transform:none}
+.back-top{margin-left:auto}
+/* subpages */
+.page-hero{padding:11rem var(--gutter) 3rem}
+.page-hero h1{font-family:var(--font-display);font-weight:400;text-transform:uppercase;line-height:.95;font-size:clamp(2.75rem,8vw,7rem);margin-top:1rem}
+.page-hero .sub{margin-top:1.5rem;max-width:60ch;color:var(--muted);font-size:1.125rem;line-height:1.6}
+.page-sec{padding:2rem var(--gutter) var(--section)}
+.proj-detail{border-top:1px dashed var(--line-strong);padding:3rem 0}
+.proj-detail .pd-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.proj-detail h2{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,5vw,3.75rem);line-height:1}
+.proj-detail h2 a{color:inherit;text-decoration:none}.proj-detail h2 a:hover{color:var(--accent)}
+.pd-shot{display:block;margin-top:1.5rem;width:min(44rem,100%);aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.pd-shot img{width:100%;height:100%;object-fit:cover;object-position:top;filter:none;transition:transform 700ms var(--ease-expo)}
+.pd-shot:hover img{transform:scale(1.03)}
+.links-grid{display:grid;gap:1rem}
+@media(min-width:768px){.links-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1280px){.links-grid{grid-template-columns:repeat(4,1fr)}}
+.links-card{display:flex;flex-direction:column;gap:.5rem;padding:1.75rem;border:1px dashed var(--line-strong);text-decoration:none;color:var(--foreground);
+  transition:border-color 300ms ease,transform 300ms var(--ease-expo);min-height:11rem}
+.links-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.links-card .lc-label{font-family:var(--font-display);text-transform:uppercase;font-size:1.75rem}
+.links-card .lc-handle{color:var(--accent);font-size:.875rem}
+.links-card .lc-desc{color:var(--muted);line-height:1.55}
+.links-card .lc-arrow{margin-top:auto;color:var(--accent);font-size:1.25rem}
+.cv-sheet{border:1px dashed var(--line-strong);padding:2.5rem clamp(1.25rem,4vw,3.5rem);background:var(--surface)}
+.cv-name{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1}
+.cv-role{color:var(--accent);text-transform:uppercase;letter-spacing:.2em;font-size:.875rem;margin-top:.75rem;font-weight:600}
+.cv-contact{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;color:var(--muted)}
+.cv-contact a{color:var(--muted);text-decoration:none}.cv-contact a:hover{color:var(--accent)}
+.cv-summary{margin-top:2rem;max-width:75ch;line-height:1.7;color:var(--foreground)}
+.cv-grid{margin-top:2.5rem;display:grid;gap:3rem}
+@media(min-width:1024px){.cv-grid{grid-template-columns:1.6fr 1fr}}
+.cv-sec{border-top:1px dashed var(--line-strong);padding-top:1.25rem;margin-bottom:2.5rem}
+.cv-sec>h2{font-size:.875rem;text-transform:uppercase;letter-spacing:.24em;color:var(--accent);margin-bottom:1.25rem}
+.cv-item{margin-bottom:1.75rem}
+.cv-item-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cv-item-head strong{font-size:1.125rem}.cv-item-head span{color:var(--muted);font-family:var(--font-serif);font-style:italic}
+.cv-org{color:var(--muted);margin:.35rem 0 .75rem}
+.cv-item ul{list-style:none}.cv-item li{color:var(--muted);line-height:1.65;padding:.35rem 0;border-bottom:1px dashed var(--line)}
+.cv-stack{color:var(--muted);font-size:.875rem;margin-top:.5rem}
+.cv-skill{margin-bottom:1rem}.cv-skill h3{font-size:1rem;margin-bottom:.3rem}.cv-skill p{color:var(--muted);line-height:1.6}
+.cv-cert{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px dashed var(--line)}
+.cv-cert span{display:block;color:var(--muted);font-size:.875rem;margin-top:.25rem}
+.cv-cert .date{font-family:var(--font-serif);font-style:italic;white-space:nowrap}
+.cv-cert a{color:var(--accent);font-size:.875rem;text-decoration:none}
+.dl-btn{display:inline-flex;align-items:center;gap:.75rem;min-height:max(2.75rem,44px);padding:.9rem 2rem;border-radius:9999px;
+  background:var(--accent);color:#08080a;font-weight:700;text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-size:.875rem;
+  transition:transform 300ms var(--ease-expo)}
+.dl-btn:hover{transform:translateY(-2px)}
+@media print{
+  header,#menu,footer .round-arrow,.dl-btn,.footer-wordmark{display:none!important}
+  body{background:#fff;color:#000}.cv-sheet{background:#fff;border:none;padding:0}
+  .cv-summary,.cv-item li,.cv-skill p,.cv-org,.cv-contact,.cv-cert span{color:#222}
+  .page-hero{padding-top:2rem}
+}
+@media (prefers-reduced-motion:reduce){.wm-letter-in{transform:none;transition:none}}
+.work .veil{display:none!important}
+.work figure.liquid img{filter:none}
+
+/* curved 3D flow line through featured projects */
+.works{position:relative}
+#flowline{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.works .sec-head,.works-grid{position:relative;z-index:1}
+#flowline .fl-glow{fill:none;stroke:rgba(232,100,27,.4);stroke-width:18;stroke-linecap:round;filter:blur(10px)}
+#flowline .fl-main{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;
+  filter:drop-shadow(0 0 6px rgba(232,100,27,.85)) drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#flowline .fl-head{fill:#ffb27a;filter:drop-shadow(0 0 10px rgba(232,100,27,1))}
+#flowline .fl-halo{fill:rgba(232,100,27,.25)}
+
+/* mobile hero rebalance (Wadi phone check): name fits, portrait fills */
+.hero-name{letter-spacing:.03em}
+.hero-name .nline:nth-child(2){color:transparent;-webkit-text-stroke:2px var(--accent)}
+@media(max-width:639px){
+  .hero-top{padding-top:6rem;gap:1.25rem}
+  .roles{font-size:clamp(1.7rem,9vw,2.2rem)}
+  .hero-desc{max-width:34ch}
+  .hero-name{font-size:min(9rem,21vw);bottom:44svh;line-height:.88}
+  .hero-name .nline:nth-child(2){-webkit-text-stroke-width:1.5px}
+  .hero-portrait{height:auto;bottom:0}
+  .hero-portrait img{width:min(74vw,20rem);height:auto}
+  .hero-melt{height:16vh}
+  .scroll-cue{bottom:1.25rem;z-index:31}
+}
+#flowline{overflow:hidden}
+.hs-track{max-width:100vw}
+@media(max-width:767px){.hs-track{max-width:100%}}
+html{overflow-x:clip}
+</style>
+<style>
+/* final mobile hero override */
+@media(max-width:639px){
+  .hero-name{font-size:min(9.5rem,22vw)!important;bottom:37svh!important;line-height:.88}
+  .hero-portrait img{width:min(72vw,20rem)!important}
+  .hero-top{padding-top:6rem;gap:1.25rem}
+}
 </style>
 </head>
 <body>
@@ -352,46 +543,22 @@ footer .lead{margin-top:2rem;max-width:44ch;font-size:1.375rem;line-height:1.45;
 </div>
 
 <!-- ================= NAV ================= -->
-<header>
-  <nav aria-label="Primary">
-    <a class="logo" href="#top" data-scroll><span class="badge">AW</span><span class="name">Abdul Wahid</span></a>
-    <ul class="nav-links">
-      <li><a href="#works" data-scroll>Work</a></li>
-      <li><a href="#about" data-scroll>About</a></li>
-      <li><a href="#process" data-scroll>Process</a></li>
-      <li><a href="#contact" data-scroll>Contact</a></li>
-    </ul>
-    <button class="menu-btn" id="menuOpen" aria-haspopup="true" aria-controls="menu">Menu
-      <span class="bars" aria-hidden="true"><i></i><i></i></span></button>
-  </nav>
-</header>
+<header><nav aria-label="Primary">
+    <a class="logo" href="index.html" aria-label="Abdul Wahid — home"><svg class="logo-mark" viewBox="161 159 963 321" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0 C1.6 0.44 3.19 0.88 4.84 1.34 C11.05 3.34 16.56 6.08 22.31 9.12 C23.42 9.71 24.52 10.29 25.66 10.89 C39.09 18.07 50.06 26.4 61 37 C62.3 38.24 63.6 39.47 64.94 40.75 C68.29 44.31 71.14 48.04 74 52 C75.03 53.34 76.06 54.68 77.12 56.06 C79.72 59.62 81.85 63.17 84 67 C84.91 68.32 85.81 69.64 86.75 71 C92.88 80.08 97.61 89.99 102 100 C106.44 109.13 111.1 118.11 116 127 C120.87 135.87 125.38 144.56 128.82 154.08 C130.35 157.87 132.36 161.18 134.54 164.61 C136 167 136 167 138.31 171.88 C140.86 177.12 144.24 181.56 147.82 186.14 C150 189 150 189 151.97 192.16 C157.96 200.55 169.18 203.61 179 204 C199.89 199.82 212.04 177.24 222.5 160.5 C244.75 125.29 272.04 99.17 315.68 99.81 C332.11 100.53 343.38 103.92 357 113 C357.8 113.5 358.6 114 359.43 114.52 C370.62 121.78 380.06 131.66 387 143 C388.15 144.47 389.32 145.93 390.5 147.38 C393.62 151.32 395.94 155.4 398.27 159.84 C401.15 165.1 404.41 170.13 407.61 175.2 C409.53 178.25 411.41 181.33 413.25 184.44 C416.03 189.06 418.94 193.56 422 198 C422.61 198.89 423.21 199.78 423.84 200.69 C431.57 211.69 438.86 221.69 453.56 220.94 C470.41 218.74 486.43 202.86 495.5 189.25 C498.29 185.62 500.92 184 505 182 C510.61 184.24 511.07 185.05 513.81 190.12 C514.15 190.75 514.15 190.75 515.88 193.93 C519.34 200.58 522.73 207.26 526 214 C526.53 215.07 527.06 216.14 527.61 217.25 C532.12 226.61 531.82 230.79 526.2 239.2 C523.29 242.9 520 245.85 516.41 248.88 C514 251 514 251 510.5 255.19 C507.01 258.98 504.02 261.05 499.58 263.5 C496.99 265 494.78 266.71 492.44 268.56 C471.58 283.52 439.28 280.67 417 271 C412.8 268.76 409.46 266.26 406 263 C404.92 261.99 403.85 260.99 402.74 259.95 C394.38 251.84 387.01 243.37 380.68 233.58 C379.4 231.61 378.09 229.67 376.76 227.73 C371.16 219.54 366.2 211.15 361.45 202.43 C358.45 197 355.25 191.7 352.02 186.4 C350.22 183.37 348.53 180.31 346.88 177.19 C339.53 163.58 329.46 147.4 312.69 146.81 C297.39 147.08 291.81 156.92 283.88 168.76 C281.08 172.88 278.16 176.88 275.19 180.88 C272.23 184.87 269.41 188.81 266.94 193.12 C263.25 199.54 258.57 205.2 254 211 C252.93 212.44 251.86 213.89 250.75 215.38 C239.8 229.39 228.3 240.11 212.49 248.21 C209.99 249.49 207.54 250.87 205.12 252.31 C181.71 261.89 156.53 257.74 135 246 C133.93 245.5 132.86 245 131.75 244.49 C127.98 242.45 126.47 239.47 124 236 C121.36 233.96 118.7 231.96 116 230 C102.77 217.47 94.57 201.93 86.2 185.99 C83.84 181.5 81.33 177.19 78.56 172.94 C74.79 167.02 72.34 160.76 69.77 154.25 C66.99 147.57 63.48 141.34 60 135 C58.35 131.88 56.7 128.75 55.06 125.62 C54.22 124.03 53.38 122.43 52.51 120.78 C50.89 117.69 49.28 114.6 47.68 111.5 C42.91 102.33 37.75 93.59 32 85 C31.34 83.97 30.68 82.95 30 81.89 C25.36 75.19 19.41 69.9 12.5 65.6 C10.62 64.4 8.79 63.1 7 61.77 C-0.45 56.28 -7.06 53.24 -16 51 C-16.78 50.74 -16.78 50.74 -20.75 49.44 C-34.62 45.64 -47.95 44.53 -62.26 44.94 C-64.87 45 -67.47 44.99 -70.07 44.99 C-83.41 45.19 -94.61 48.47 -107 53 C-108.43 53.5 -109.87 54.01 -111.35 54.53 C-114.57 55.83 -116.94 57.11 -119.69 59.19 C-123.53 62 -127.46 64.51 -131.56 66.94 C-141.31 72.9 -148.08 79.99 -155 89 C-155.87 90.01 -156.73 91.02 -157.62 92.06 C-163.01 98.72 -166.73 105.16 -169.82 113.11 C-171 116 -171 116 -172.51 118.71 C-182.93 141.66 -179.78 174.11 -169 196 C-168.72 196.57 -168.72 196.57 -167.32 199.43 C-153.73 225.07 -131.84 241.74 -104.69 251.12 C-103.72 251.47 -102.75 251.82 -101.75 252.18 C-88.95 256.63 -77.18 257.34 -63.69 257.31 C-62.89 257.32 -62.89 257.32 -58.85 257.36 C-45.14 257.37 -33.14 254.95 -20.19 250.69 C-18.47 250.13 -16.75 249.58 -14.98 249.01 C-9.74 246.89 -5.62 244.25 -1 241 C0.31 240.22 1.62 239.44 2.96 238.64 C12.59 232.85 20.1 226.46 27.67 218.19 C35.93 209.37 45.84 205.59 58 207 C66.18 209.65 70.47 213.56 73.25 221.62 C76.41 240.08 70.04 252.31 56 264 C54.74 265.13 53.48 266.27 52.19 267.44 C28.33 287.73 2.38 299.82 -28 307 C-28.57 307.14 -28.57 307.14 -31.46 307.86 C-41.86 310.23 -51.93 310.42 -62.56 310.31 C-64.24 310.32 -65.91 310.32 -67.64 310.32 C-85.66 310.24 -102.17 307.56 -119 301 C-119.79 300.77 -119.79 300.77 -123.81 299.62 C-129.48 297.85 -134.66 295.57 -140 293 C-141.36 292.36 -142.72 291.72 -144.12 291.06 C-147.71 289.15 -151.05 287.05 -154.4 284.75 C-156.32 283.46 -158.26 282.22 -160.23 281 C-168.82 275.66 -176.44 269.71 -184 263 C-184.96 262.19 -185.92 261.37 -186.91 260.54 C-197 251.79 -204.35 241.49 -211 230 C-211.95 228.68 -212.9 227.36 -213.88 226 C-232.62 198.31 -236.04 162.19 -232 130 C-231.88 129.01 -231.76 128.01 -231.64 126.99 C-229.82 112.47 -226.51 100.2 -220 87 C-219.41 85.79 -218.82 84.57 -218.21 83.32 C-214.97 77.01 -211.23 71.33 -206.96 65.68 C-205.03 63.05 -203.36 60.36 -201.69 57.56 C-194.96 46.87 -185.88 38.7 -176 31 C-175.6 30.66 -175.6 30.66 -173.58 28.95 C-166.89 23.32 -159.63 19.21 -152 15 C-149.67 13.63 -147.33 12.25 -145 10.88 C-134.72 5.01 -124.41 1 -113 -2 C-112.08 -2.49 -111.15 -2.98 -110.2 -3.48 C-106.39 -5.29 -102.91 -5.94 -98.75 -6.62 C-98.05 -6.74 -98.05 -6.74 -94.48 -7.35 C-62.99 -11.91 -29.91 -10.94 0 0 Z " transform="translate(395,169)"/><path d="M0 0 C4.97 -0.07 9.94 -0.12 14.91 -0.15 C16.92 -0.16 18.93 -0.18 20.94 -0.21 C38.3 -0.39 55.57 -0.32 66.77 15.08 C69.64 26.55 68.29 34.85 60.58 43.77 C51.87 51.33 43.23 52.16 32.15 52.36 C31.69 52.37 31.69 52.37 29.34 52.42 C26.38 52.47 23.42 52.53 20.45 52.58 C-39.22 53.64 -39.22 53.64 -58.23 74.08 C-59.04 74.82 -59.84 75.56 -60.67 76.33 C-68.35 84.57 -74.09 94.42 -80.05 103.93 C-83.46 109.37 -87 114.68 -90.76 119.9 C-92.23 122.08 -92.23 122.08 -94.17 125.95 C-95.99 129.58 -97.92 132.92 -100.11 136.33 C-100.75 137.32 -101.38 138.32 -102.04 139.34 C-104.46 142.36 -106.93 144.1 -110.23 146.08 C-116.32 143.64 -117.06 141.67 -120.23 136.08 C-121.04 134.73 -121.84 133.39 -122.66 132 C-123.47 130.62 -124.28 129.25 -125.11 127.83 C-125.97 126.35 -126.84 124.88 -127.73 123.36 C-130.42 118.75 -133.1 114.14 -135.76 109.52 C-137.23 107.08 -137.23 107.08 -139.67 103.83 C-143.14 97.73 -141.37 91.93 -138.23 86.08 C-136.87 84.25 -135.51 82.43 -134.1 80.64 C-131.63 77.24 -129.49 73.67 -127.3 70.08 C-123.64 64.17 -119.95 59.15 -115.23 54.08 C-113.91 52.46 -112.6 50.84 -111.3 49.2 C-110.63 48.37 -109.96 47.53 -109.27 46.66 C-107.91 44.93 -106.56 43.19 -105.23 41.43 C-101.04 35.97 -96.95 32.03 -91.23 28.08 C-90.41 27.41 -89.58 26.75 -88.73 26.07 C-76.13 16.02 -61.98 8.62 -46.23 5.08 C-44.9 4.72 -43.56 4.36 -42.18 4 C-28.13 0.45 -14.38 0.21 0 0 Z " transform="translate(1055.2333984375,234.921875)"/></svg><span class="name">Abdul Wahid</span></a>
+    <ul class="nav-links"><li><a href="index.html" class=active>Home</a></li><li><a href="index.html#works">Work</a></li><li><a href="projects.html">Projects</a></li><li><a href="cv.html">CV</a></li><li><a href="links.html">Links</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+    <button class="menu-btn" id="menuOpen" aria-haspopup="true" aria-controls="menu">Menu <span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+  </nav></header>
 
 <!-- ================= MODAL MENU ================= -->
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="panel"></div>
-  <div class="content">
-    <div class="top"><span class="lbl">Menu</span>
-      <button class="close" id="menuClose">Close ✕</button></div>
-    <nav aria-label="Menu">
-      <a href="#works" data-scroll style="--mi:0"><span class="idx">01</span><span class="lbl">Work</span></a>
-      <a href="#about" data-scroll style="--mi:1"><span class="idx">02</span><span class="lbl">About</span></a>
-      <a href="#process" data-scroll style="--mi:2"><span class="idx">03</span><span class="lbl">Process</span></a>
-      <a href="#impact" data-scroll style="--mi:3"><span class="idx">04</span><span class="lbl">Impact</span></a>
-      <a href="#contact" data-scroll style="--mi:4"><span class="idx">05</span><span class="lbl">Contact</span></a>
-    </nav>
-    <div class="bottom">
-      <div><a class="mail" href="mailto:contact@abdulwahid.me">contact@abdulwahid.me</a>
-        <p class="loc">Attock · Pakistan</p></div>
-      <ul class="socials">
-        <li><a href="https://github.com/abduIwahid" target="_blank" rel="noreferrer noopener">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/abdu1wahid" target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
-      </ul>
-    </div>
+  <div class="menu-inner">
+    <div class="menu-top"><svg class="logo-mark" viewBox="161 159 963 321" aria-hidden="true" focusable="false" fill="currentColor"><path d="M0 0 C1.6 0.44 3.19 0.88 4.84 1.34 C11.05 3.34 16.56 6.08 22.31 9.12 C23.42 9.71 24.52 10.29 25.66 10.89 C39.09 18.07 50.06 26.4 61 37 C62.3 38.24 63.6 39.47 64.94 40.75 C68.29 44.31 71.14 48.04 74 52 C75.03 53.34 76.06 54.68 77.12 56.06 C79.72 59.62 81.85 63.17 84 67 C84.91 68.32 85.81 69.64 86.75 71 C92.88 80.08 97.61 89.99 102 100 C106.44 109.13 111.1 118.11 116 127 C120.87 135.87 125.38 144.56 128.82 154.08 C130.35 157.87 132.36 161.18 134.54 164.61 C136 167 136 167 138.31 171.88 C140.86 177.12 144.24 181.56 147.82 186.14 C150 189 150 189 151.97 192.16 C157.96 200.55 169.18 203.61 179 204 C199.89 199.82 212.04 177.24 222.5 160.5 C244.75 125.29 272.04 99.17 315.68 99.81 C332.11 100.53 343.38 103.92 357 113 C357.8 113.5 358.6 114 359.43 114.52 C370.62 121.78 380.06 131.66 387 143 C388.15 144.47 389.32 145.93 390.5 147.38 C393.62 151.32 395.94 155.4 398.27 159.84 C401.15 165.1 404.41 170.13 407.61 175.2 C409.53 178.25 411.41 181.33 413.25 184.44 C416.03 189.06 418.94 193.56 422 198 C422.61 198.89 423.21 199.78 423.84 200.69 C431.57 211.69 438.86 221.69 453.56 220.94 C470.41 218.74 486.43 202.86 495.5 189.25 C498.29 185.62 500.92 184 505 182 C510.61 184.24 511.07 185.05 513.81 190.12 C514.15 190.75 514.15 190.75 515.88 193.93 C519.34 200.58 522.73 207.26 526 214 C526.53 215.07 527.06 216.14 527.61 217.25 C532.12 226.61 531.82 230.79 526.2 239.2 C523.29 242.9 520 245.85 516.41 248.88 C514 251 514 251 510.5 255.19 C507.01 258.98 504.02 261.05 499.58 263.5 C496.99 265 494.78 266.71 492.44 268.56 C471.58 283.52 439.28 280.67 417 271 C412.8 268.76 409.46 266.26 406 263 C404.92 261.99 403.85 260.99 402.74 259.95 C394.38 251.84 387.01 243.37 380.68 233.58 C379.4 231.61 378.09 229.67 376.76 227.73 C371.16 219.54 366.2 211.15 361.45 202.43 C358.45 197 355.25 191.7 352.02 186.4 C350.22 183.37 348.53 180.31 346.88 177.19 C339.53 163.58 329.46 147.4 312.69 146.81 C297.39 147.08 291.81 156.92 283.88 168.76 C281.08 172.88 278.16 176.88 275.19 180.88 C272.23 184.87 269.41 188.81 266.94 193.12 C263.25 199.54 258.57 205.2 254 211 C252.93 212.44 251.86 213.89 250.75 215.38 C239.8 229.39 228.3 240.11 212.49 248.21 C209.99 249.49 207.54 250.87 205.12 252.31 C181.71 261.89 156.53 257.74 135 246 C133.93 245.5 132.86 245 131.75 244.49 C127.98 242.45 126.47 239.47 124 236 C121.36 233.96 118.7 231.96 116 230 C102.77 217.47 94.57 201.93 86.2 185.99 C83.84 181.5 81.33 177.19 78.56 172.94 C74.79 167.02 72.34 160.76 69.77 154.25 C66.99 147.57 63.48 141.34 60 135 C58.35 131.88 56.7 128.75 55.06 125.62 C54.22 124.03 53.38 122.43 52.51 120.78 C50.89 117.69 49.28 114.6 47.68 111.5 C42.91 102.33 37.75 93.59 32 85 C31.34 83.97 30.68 82.95 30 81.89 C25.36 75.19 19.41 69.9 12.5 65.6 C10.62 64.4 8.79 63.1 7 61.77 C-0.45 56.28 -7.06 53.24 -16 51 C-16.78 50.74 -16.78 50.74 -20.75 49.44 C-34.62 45.64 -47.95 44.53 -62.26 44.94 C-64.87 45 -67.47 44.99 -70.07 44.99 C-83.41 45.19 -94.61 48.47 -107 53 C-108.43 53.5 -109.87 54.01 -111.35 54.53 C-114.57 55.83 -116.94 57.11 -119.69 59.19 C-123.53 62 -127.46 64.51 -131.56 66.94 C-141.31 72.9 -148.08 79.99 -155 89 C-155.87 90.01 -156.73 91.02 -157.62 92.06 C-163.01 98.72 -166.73 105.16 -169.82 113.11 C-171 116 -171 116 -172.51 118.71 C-182.93 141.66 -179.78 174.11 -169 196 C-168.72 196.57 -168.72 196.57 -167.32 199.43 C-153.73 225.07 -131.84 241.74 -104.69 251.12 C-103.72 251.47 -102.75 251.82 -101.75 252.18 C-88.95 256.63 -77.18 257.34 -63.69 257.31 C-62.89 257.32 -62.89 257.32 -58.85 257.36 C-45.14 257.37 -33.14 254.95 -20.19 250.69 C-18.47 250.13 -16.75 249.58 -14.98 249.01 C-9.74 246.89 -5.62 244.25 -1 241 C0.31 240.22 1.62 239.44 2.96 238.64 C12.59 232.85 20.1 226.46 27.67 218.19 C35.93 209.37 45.84 205.59 58 207 C66.18 209.65 70.47 213.56 73.25 221.62 C76.41 240.08 70.04 252.31 56 264 C54.74 265.13 53.48 266.27 52.19 267.44 C28.33 287.73 2.38 299.82 -28 307 C-28.57 307.14 -28.57 307.14 -31.46 307.86 C-41.86 310.23 -51.93 310.42 -62.56 310.31 C-64.24 310.32 -65.91 310.32 -67.64 310.32 C-85.66 310.24 -102.17 307.56 -119 301 C-119.79 300.77 -119.79 300.77 -123.81 299.62 C-129.48 297.85 -134.66 295.57 -140 293 C-141.36 292.36 -142.72 291.72 -144.12 291.06 C-147.71 289.15 -151.05 287.05 -154.4 284.75 C-156.32 283.46 -158.26 282.22 -160.23 281 C-168.82 275.66 -176.44 269.71 -184 263 C-184.96 262.19 -185.92 261.37 -186.91 260.54 C-197 251.79 -204.35 241.49 -211 230 C-211.95 228.68 -212.9 227.36 -213.88 226 C-232.62 198.31 -236.04 162.19 -232 130 C-231.88 129.01 -231.76 128.01 -231.64 126.99 C-229.82 112.47 -226.51 100.2 -220 87 C-219.41 85.79 -218.82 84.57 -218.21 83.32 C-214.97 77.01 -211.23 71.33 -206.96 65.68 C-205.03 63.05 -203.36 60.36 -201.69 57.56 C-194.96 46.87 -185.88 38.7 -176 31 C-175.6 30.66 -175.6 30.66 -173.58 28.95 C-166.89 23.32 -159.63 19.21 -152 15 C-149.67 13.63 -147.33 12.25 -145 10.88 C-134.72 5.01 -124.41 1 -113 -2 C-112.08 -2.49 -111.15 -2.98 -110.2 -3.48 C-106.39 -5.29 -102.91 -5.94 -98.75 -6.62 C-98.05 -6.74 -98.05 -6.74 -94.48 -7.35 C-62.99 -11.91 -29.91 -10.94 0 0 Z " transform="translate(395,169)"/><path d="M0 0 C4.97 -0.07 9.94 -0.12 14.91 -0.15 C16.92 -0.16 18.93 -0.18 20.94 -0.21 C38.3 -0.39 55.57 -0.32 66.77 15.08 C69.64 26.55 68.29 34.85 60.58 43.77 C51.87 51.33 43.23 52.16 32.15 52.36 C31.69 52.37 31.69 52.37 29.34 52.42 C26.38 52.47 23.42 52.53 20.45 52.58 C-39.22 53.64 -39.22 53.64 -58.23 74.08 C-59.04 74.82 -59.84 75.56 -60.67 76.33 C-68.35 84.57 -74.09 94.42 -80.05 103.93 C-83.46 109.37 -87 114.68 -90.76 119.9 C-92.23 122.08 -92.23 122.08 -94.17 125.95 C-95.99 129.58 -97.92 132.92 -100.11 136.33 C-100.75 137.32 -101.38 138.32 -102.04 139.34 C-104.46 142.36 -106.93 144.1 -110.23 146.08 C-116.32 143.64 -117.06 141.67 -120.23 136.08 C-121.04 134.73 -121.84 133.39 -122.66 132 C-123.47 130.62 -124.28 129.25 -125.11 127.83 C-125.97 126.35 -126.84 124.88 -127.73 123.36 C-130.42 118.75 -133.1 114.14 -135.76 109.52 C-137.23 107.08 -137.23 107.08 -139.67 103.83 C-143.14 97.73 -141.37 91.93 -138.23 86.08 C-136.87 84.25 -135.51 82.43 -134.1 80.64 C-131.63 77.24 -129.49 73.67 -127.3 70.08 C-123.64 64.17 -119.95 59.15 -115.23 54.08 C-113.91 52.46 -112.6 50.84 -111.3 49.2 C-110.63 48.37 -109.96 47.53 -109.27 46.66 C-107.91 44.93 -106.56 43.19 -105.23 41.43 C-101.04 35.97 -96.95 32.03 -91.23 28.08 C-90.41 27.41 -89.58 26.75 -88.73 26.07 C-76.13 16.02 -61.98 8.62 -46.23 5.08 C-44.9 4.72 -43.56 4.36 -42.18 4 C-28.13 0.45 -14.38 0.21 0 0 Z " transform="translate(1055.2333984375,234.921875)"/></svg><button class="close" id="menuClose">Close ✕</button></div>
+    <nav class="menu-links" aria-label="Menu"><a href="index.html" style="--mi:0"><span class="idx">01</span><span class="lbl">Home</span></a><a href="index.html#works" style="--mi:1"><span class="idx">02</span><span class="lbl">Work</span></a><a href="projects.html" style="--mi:2"><span class="idx">03</span><span class="lbl">Projects</span></a><a href="cv.html" style="--mi:3"><span class="idx">04</span><span class="lbl">CV</span></a><a href="links.html" style="--mi:4"><span class="idx">05</span><span class="lbl">Links</span></a><a href="index.html#contact" style="--mi:5"><span class="idx">06</span><span class="lbl">Contact</span></a></nav>
+    <div class="menu-foot"><a href="mailto:contact@abdulwahid.me">contact@abdulwahid.me</a><span>Attock · Pakistan</span></div>
   </div>
 </div>
 
-<main>
-<!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="hero-top">
@@ -429,6 +596,7 @@ footer .lead{margin-top:2rem;max-width:44ch;font-size:1.375rem;line-height:1.45;
 
 <!-- ================= SELECTED WORKS ================= -->
 <section class="works rule-dashed" id="works">
+  <svg id="flowline" aria-hidden="true"><path class="fl-glow"/><path class="fl-main"/><circle class="fl-halo" r="16"/><circle class="fl-head" r="6"/></svg>
   <div class="sec-head">
     <p class="eyebrow" data-fade>Selected works</p>
     <h2 data-lines>
@@ -441,28 +609,138 @@ footer .lead{margin-top:2rem;max-width:44ch;font-size:1.375rem;line-height:1.45;
 
 <!-- ================= PRINCIPLES ================= -->
 
-<section class="all-work rule-dashed" id="all-work">
-  <div class="sec-head">
-    <p class="eyebrow" data-fade>Full index</p>
-    <h2 data-lines><span class="line"><span class="line-inner" style="--li:0">All fifteen, <span class="accent-serif">documented.</span></span></span></h2>
-  </div>
-  <div class="ledger"><div class="row" data-reveal style="--d:0ms"><span class="idx">01</span><div><h3><a href="https://apna-kiryana.vercel.app" target="_blank" rel="noreferrer noopener">Apna Kiryana</a></h3><p class="meta">WhatsApp ordering for a kiryana store — text, voice note or photo of a handwritten list; stock, bulk pricing and credit checked in code. Placed 10th, HackSphere '26 Round 2.</p><div class="links"><a href="https://apna-kiryana.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a href="https://github.com/abduIwahid/apna-kiryana" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Applied AI · Hackathon</span></div>
-<div class="row" data-reveal style="--d:80ms"><span class="idx">02</span><div><h3><a href="https://planbanao.vercel.app" target="_blank" rel="noreferrer noopener">Plan Banao</a></h3><p class="meta">Scattered emails, WhatsApp texts and notices in English and Roman Urdu in — one complete validated hackathon plan out. MTM Hackathon '26.</p><div class="links"><a href="https://planbanao.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a href="https://github.com/abduIwahid/planbanao" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Applied AI · Agent system</span></div>
-<div class="row" data-reveal style="--d:160ms"><span class="idx">03</span><div><h3><a href="https://whyrisk.vercel.app/welcome" target="_blank" rel="noreferrer noopener">WhyRisk</a></h3><p class="meta">Live explainable healthcare risk platform — three LightGBM models with patient-level SHAP explanations and role-based access.</p><div class="links"><a href="https://whyrisk.vercel.app/welcome" target="_blank" rel="noreferrer noopener">Live ↗</a><a href="https://github.com/abduIwahid/WhyRisk" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Machine Learning · Internship</span></div>
-<div class="row" data-reveal style="--d:0ms"><span class="idx">04</span><div><h3><a href="https://drawdigits.vercel.app" target="_blank" rel="noreferrer noopener">DigitNet</a></h3><p class="meta">Neural network written by hand in NumPy — 98.97% on MNIST, draw digits live in the browser or in the air.</p><div class="links"><a href="https://drawdigits.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a href="https://github.com/abduIwahid/handwritten-digit-recognition" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Machine Learning · From scratch</span></div>
-<div class="row" data-reveal style="--d:80ms"><span class="idx">05</span><div><h3><a href="https://combits-hackathon-2026.vercel.app" target="_blank" rel="noreferrer noopener">Relief Planner</a></h3><p class="meta">Relief-distribution planner — 7th of 20+ teams (88.5/100), HackSphere '26 Round 1.</p><div class="links"><a href="https://combits-hackathon-2026.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a href="https://github.com/abduIwahid/combits-hackathon-2026" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Applied AI · Optimization</span></div>
-<div class="row" data-reveal style="--d:160ms"><span class="idx">06</span><div><h3><a href="https://evently-abdu1wahid.vercel.app" target="_blank" rel="noreferrer noopener">Evently</a></h3><p class="meta">Event photo delivery — guests scan a QR, take one selfie, receive only the photos they appear in.</p><div class="links"><a href="https://evently-abdu1wahid.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a></div></div><span class="kind">Applied AI · Product</span></div>
-<div class="row" data-reveal style="--d:0ms"><span class="idx">07</span><div><h3>TableTap</h3><p class="meta">QR ordering for restaurants — table QR, phone menu, one-tap waiter call. In development.</p><div class="links"></div></div><span class="kind">Web Engineering · Product</span></div>
-<div class="row" data-reveal style="--d:80ms"><span class="idx">08</span><div><h3><a href="https://face-attendance-ai.vercel.app" target="_blank" rel="noreferrer noopener">Face Attendance</a></h3><p class="meta">Face-recognition classroom attendance — selfie verified before the record is written. Demo paused.</p><div class="links"><a href="https://face-attendance-ai.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a href="https://github.com/abduIwahid/face-attendence" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Applied AI · Computer vision</span></div>
-<div class="row" data-reveal style="--d:160ms"><span class="idx">09</span><div><h3><a href="https://fa24-bai.vercel.app" target="_blank" rel="noreferrer noopener">Study Hub</a></h3><p class="meta">Course-resource platform for the whole BS AI cohort — files across 6 courses, search, PWA, AI summaries and quizzes.</p><div class="links"><a href="https://fa24-bai.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a href="https://github.com/abduIwahid/fa24-bai" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Web Engineering · FA24-BAI</span></div>
-<div class="row" data-reveal style="--d:0ms"><span class="idx">10</span><div><h3><a href="https://share-any-file.vercel.app" target="_blank" rel="noreferrer noopener">NearSend</a></h3><p class="meta">Private nearby file sharing between devices — no accounts, no cloud uploads, no share links.</p><div class="links"><a href="https://share-any-file.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a href="https://github.com/abduIwahid/NearSend" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Web Engineering · File transfer</span></div>
-<div class="row" data-reveal style="--d:80ms"><span class="idx">11</span><div><h3><a href="https://predict-home.vercel.app" target="_blank" rel="noreferrer noopener">Predictly</a></h3><p class="meta">Real-estate valuation dashboard with market context and transparent image-quality signals.</p><div class="links"><a href="https://predict-home.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a href="https://github.com/abduIwahid/Predictly" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Applied AI · Property intelligence</span></div>
-<div class="row" data-reveal style="--d:160ms"><span class="idx">12</span><div><h3><a href="https://github.com/abduIwahid/Churnex" target="_blank" rel="noreferrer noopener">Customer Churn Prediction</a></h3><p class="meta">Supervised-learning study comparing classifiers for identifying customers who may leave.</p><div class="links"><a href="https://github.com/abduIwahid/Churnex" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Machine Learning · Coursework</span></div>
-<div class="row" data-reveal style="--d:0ms"><span class="idx">13</span><div><h3><a href="https://smartdoctor-ai.vercel.app" target="_blank" rel="noreferrer noopener">Smart Doctor Connect</a></h3><p class="meta">Healthcare-assistance concept from the Mind to Machine 2026 AI hackathon.</p><div class="links"><a href="https://smartdoctor-ai.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a href="https://github.com/abduIwahid/Smart-Doctor-Connect" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Applied AI · Healthcare</span></div>
-<div class="row" data-reveal style="--d:80ms"><span class="idx">14</span><div><h3><a href="https://github.com/abduIwahid/Freelance-MarketPlace-Management-System" target="_blank" rel="noreferrer noopener">Freelance Marketplace Database</a></h3><p class="meta">Relational database design with normalized entities and SQL-side business logic.</p><div class="links"><a href="https://github.com/abduIwahid/Freelance-MarketPlace-Management-System" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Database Systems · Coursework</span></div>
-<div class="row" data-reveal style="--d:160ms"><span class="idx">15</span><div><h3><a href="https://github.com/abduIwahid/Inventory-Management-System" target="_blank" rel="noreferrer noopener">Inventory Management System</a></h3><p class="meta">Java Swing inventory interface for products, stock, sales and suppliers.</p><div class="links"><a href="https://github.com/abduIwahid/Inventory-Management-System" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div></div><span class="kind">Web Engineering · Java</span></div>
-</div>
+<section class="hs-head rule-dashed" id="sliding">
+  <p class="eyebrow" data-fade>All projects · sliding window</p>
+  <h2 data-lines style="font-family:var(--font-display);font-weight:400;text-transform:uppercase;line-height:.95;font-size:clamp(2.5rem,6vw,5rem);margin-top:1rem"><span class="line"><span class="line-inner" style="--li:0">Scroll, and the work</span></span><span class="line"><span class="line-inner" style="--li:1">slides <span class="accent-serif">sideways.</span></span></span></h2>
 </section>
+<section class="hs-section" style="height:1500vh" aria-label="All projects, horizontal showcase">
+  <div class="hs-sticky">
+    <div class="hs-progress" aria-hidden="true"><span></span></div>
+    <p class="hs-hint">Keep scrolling →</p>
+    <div class="hs-track"><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">APNA KIRYANA</div>
+      <a class="hs-shot" href="https://apna-kiryana.vercel.app" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of Apna Kiryana"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fapna-kiryana.vercel.app?w=1240" alt="Live screenshot of Apna Kiryana" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://apna-kiryana.vercel.app" target="_blank" rel="noreferrer noopener">Apna Kiryana</a></h3>
+      <p class="hs-summary">A WhatsApp ordering system for a kiryana and wholesale store, built in one day at HackSphere &#x27;26 Round 2. Customers order by WhatsApp text, voice note, or a photo of a handwritten list; the system reads the order, checks live stock, applies bulk pricing and credit limits, and replies on WhatsApp, while risky orders (500 kg of sugar, duplicates, large credit from a new number) are stopped and routed to the owner. The model only reads; every price and rule is computed in code.</p>
+      <div class="hs-tags"><span class="tag">Python</span><span class="tag">Groq</span><span class="tag">Whisper</span><span class="tag">Next.js</span><span class="tag">+2</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="apna-kiryana">Details</button><a class="detail-btn" href="https://apna-kiryana.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a class="detail-btn" href="https://github.com/abduIwahid/apna-kiryana" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">01 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">PLAN BANAO</div>
+      <a class="hs-shot" href="https://planbanao.vercel.app" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of Plan Banao"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fplanbanao.vercel.app?w=1240" alt="Live screenshot of Plan Banao" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://planbanao.vercel.app" target="_blank" rel="noreferrer noopener">Plan Banao</a></h3>
+      <p class="hs-summary">An agent system built in one day at MTM Hackathon &#x27;26 that reads a pack of scattered messages: emails, WhatsApp texts and notices in English and Roman Urdu, and produces a complete, validated plan for a 4-hour hackathon: venue, schedule, food, judging and budget. The language model only reads; every decision and figure is computed and checked in code.</p>
+      <div class="hs-tags"><span class="tag">Python</span><span class="tag">Groq</span><span class="tag">JavaScript</span><span class="tag">Vercel</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="planbanao">Details</button><a class="detail-btn" href="https://planbanao.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a class="detail-btn" href="https://github.com/abduIwahid/planbanao" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">02 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">WHYRISK</div>
+      <a class="hs-shot" href="https://whyrisk.vercel.app/welcome" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of WhyRisk"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwhyrisk.vercel.app%2Fwelcome?w=1240" alt="Live screenshot of WhyRisk" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://whyrisk.vercel.app/welcome" target="_blank" rel="noreferrer noopener">WhyRisk</a></h3>
+      <p class="hs-summary">A live explainable healthcare risk platform: a LightGBM diabetes risk model trained on 70,692 health records (BRFSS), with patient‑level SHAP explanations and role‑based access for patients, doctors, and admins.</p>
+      <div class="hs-tags"><span class="tag">Python</span><span class="tag">LightGBM</span><span class="tag">scikit-learn</span><span class="tag">SHAP</span><span class="tag">+6</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="medisight-ai">Details</button><a class="detail-btn" href="https://whyrisk.vercel.app/welcome" target="_blank" rel="noreferrer noopener">Live ↗</a><a class="detail-btn" href="https://github.com/abduIwahid/WhyRisk" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">03 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">DIGITNET</div>
+      <a class="hs-shot" href="https://drawdigits.vercel.app" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of DigitNet"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fdrawdigits.vercel.app?w=1240" alt="Live screenshot of DigitNet" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://drawdigits.vercel.app" target="_blank" rel="noreferrer noopener">DigitNet</a></h3>
+      <p class="hs-summary">A neural network written entirely by hand in NumPy, no TensorFlow, no scikit-learn, that reads handwritten digits live in the browser. Draw with the mouse, or in the air on your webcam, and watch every layer think. 98.97% on MNIST, plus a &#x27;not a digit&#x27; class that rejects scribbles instead of guessing.</p>
+      <div class="hs-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">JavaScript</span><span class="tag">MediaPipe Hands</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="digitnet">Details</button><a class="detail-btn" href="https://drawdigits.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a class="detail-btn" href="https://github.com/abduIwahid/handwritten-digit-recognition" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">04 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">RELIEF PLANNER</div>
+      <a class="hs-shot" href="https://combits-hackathon-2026.vercel.app" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of Relief Planner"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fcombits-hackathon-2026.vercel.app?w=1240" alt="Live screenshot of Relief Planner" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://combits-hackathon-2026.vercel.app" target="_blank" rel="noreferrer noopener">Relief Planner</a></h3>
+      <p class="hs-summary">A relief-distribution planner built in one day at HackSphere &#x27;26 Round 1, placed 7th of 20+ teams with 88.5/100 and qualified for Round 2. A small language model extracts the operation&#x27;s constraints from the brief; the plan itself, trucks, routes and warehouse allocation, is computed entirely in deterministic Python and passes eight self-checks before it is shown.</p>
+      <div class="hs-tags"><span class="tag">Python</span><span class="tag">Groq</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="relief-planner">Details</button><a class="detail-btn" href="https://combits-hackathon-2026.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a class="detail-btn" href="https://github.com/abduIwahid/combits-hackathon-2026" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">05 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">EVENTLY</div>
+      <a class="hs-shot" href="https://evently-abdu1wahid.vercel.app" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of Evently"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fevently-abdu1wahid.vercel.app?w=1240" alt="Live screenshot of Evently" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://evently-abdu1wahid.vercel.app" target="_blank" rel="noreferrer noopener">Evently</a></h3>
+      <p class="hs-summary">A photo-delivery product for event photographers. Guests scan a QR code at the venue, take one selfie, and receive only the photos they appear in. Faces are indexed when the photographer uploads the gallery; the guest selfie is turned into a face descriptor on the phone itself and never uploaded, so guests find their photos without scrolling through thousands of strangers.</p>
+      <div class="hs-tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span><span class="tag">+2</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="evently">Details</button><a class="detail-btn" href="https://evently-abdu1wahid.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a></div>
+      <span class="hs-count">06 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">TABLETAP</div>
+      <div class="hs-shot hs-noshot"><span>TableTap</span><small>Repository only, no live demo</small></div>
+      <h3 class="hs-name">TableTap</h3>
+      <p class="hs-summary">A QR ordering system for restaurants. Every table gets its own QR code; guests open the menu on their phone, order without an app or account, call a waiter with one tap, and see the bill on the phone. The kitchen works from a live display (New, Cooking, Ready), and the owner runs tables, menu, stock and settings from one dashboard.</p>
+      <div class="hs-tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="tabletap">Details</button></div>
+      <span class="hs-count">07 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">FACE ATTENDANCE</div>
+      <a class="hs-shot" href="https://face-attendance-ai.vercel.app" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of Face Attendance"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fface-attendance-ai.vercel.app?w=1240" alt="Live screenshot of Face Attendance" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://face-attendance-ai.vercel.app" target="_blank" rel="noreferrer noopener">Face Attendance</a></h3>
+      <p class="hs-summary">A face-recognition attendance system for classrooms. A student registers with a live photo; to mark attendance they take a selfie on their phone, and the record is written only when the face matches the registered photo and live GPS is within the class radius set by the teacher. Proxy attendance fails by design.</p>
+      <div class="hs-tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">face-api.js</span><span class="tag">+1</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="face-attendance">Details</button><a class="detail-btn" href="https://face-attendance-ai.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a class="detail-btn" href="https://github.com/abduIwahid/face-attendence" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">08 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">STUDY HUB</div>
+      <a class="hs-shot" href="https://fa24-bai.vercel.app" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of Study Hub"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Ffa24-bai.vercel.app?w=1240" alt="Live screenshot of Study Hub" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://fa24-bai.vercel.app" target="_blank" rel="noreferrer noopener">Study Hub</a></h3>
+      <p class="hs-summary">The course-resource platform for my whole BS AI cohort: 93 files across 6 courses with search, filters, PWA support and AI-generated summaries, quizzes and viva questions for every document.</p>
+      <div class="hs-tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">GitHub API</span><span class="tag">Gemini API</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="study-hub">Details</button><a class="detail-btn" href="https://fa24-bai.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a class="detail-btn" href="https://github.com/abduIwahid/fa24-bai" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">09 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">NEARSEND</div>
+      <a class="hs-shot" href="https://share-any-file.vercel.app" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of NearSend"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fshare-any-file.vercel.app?w=1240" alt="Live screenshot of NearSend" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://share-any-file.vercel.app" target="_blank" rel="noreferrer noopener">NearSend</a></h3>
+      <p class="hs-summary">Private nearby file sharing designed to move files between devices without accounts, cloud uploads, or share links.</p>
+      <div class="hs-tags"><span class="tag">JavaScript</span><span class="tag">WebRTC</span><span class="tag">WebSocket</span><span class="tag">Node.js</span><span class="tag">+2</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="nearsend">Details</button><a class="detail-btn" href="https://share-any-file.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a class="detail-btn" href="https://github.com/abduIwahid/NearSend" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">10 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">PREDICTLY</div>
+      <a class="hs-shot" href="https://predict-home.vercel.app" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of Predictly"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fpredict-home.vercel.app?w=1240" alt="Live screenshot of Predictly" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://predict-home.vercel.app" target="_blank" rel="noreferrer noopener">Predictly</a></h3>
+      <p class="hs-summary">A real-estate valuation dashboard that combines market context with transparent, local image-quality signals.</p>
+      <div class="hs-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Pillow</span><span class="tag">JavaScript</span><span class="tag">+1</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="predictly">Details</button><a class="detail-btn" href="https://predict-home.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a class="detail-btn" href="https://github.com/abduIwahid/Predictly" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">11 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">CUSTOMER CHURN PREDICTION</div>
+      <div class="hs-shot hs-noshot"><span>Customer Churn Prediction</span><small>Repository only, no live demo</small></div>
+      <h3 class="hs-name">Customer Churn Prediction</h3>
+      <p class="hs-summary">A supervised-learning study comparing classification approaches for identifying customers who may leave a service.</p>
+      <div class="hs-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">scikit‑learn</span><span class="tag">+2</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="customer-churn-prediction">Details</button><a class="detail-btn" href="https://github.com/abduIwahid/Churnex" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">12 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">SMART DOCTOR CONNECT</div>
+      <a class="hs-shot" href="https://smartdoctor-ai.vercel.app" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of Smart Doctor Connect"><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsmartdoctor-ai.vercel.app?w=1240" alt="Live screenshot of Smart Doctor Connect" loading="lazy"></a>
+      <h3 class="hs-name"><a href="https://smartdoctor-ai.vercel.app" target="_blank" rel="noreferrer noopener">Smart Doctor Connect</a></h3>
+      <p class="hs-summary">A healthcare-assistance concept developed for the Mind to Machine 2026 AI hackathon.</p>
+      <div class="hs-tags"><span class="tag">Web development</span><span class="tag">AI-assisted workflows</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="smart-doctor-connect">Details</button><a class="detail-btn" href="https://smartdoctor-ai.vercel.app" target="_blank" rel="noreferrer noopener">Live ↗</a><a class="detail-btn" href="https://github.com/abduIwahid/Smart-Doctor-Connect" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">13 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">FREELANCE MARKETPLACE DATABASE</div>
+      <div class="hs-shot hs-noshot"><span>Freelance Marketplace Database</span><small>Repository only, no live demo</small></div>
+      <h3 class="hs-name">Freelance Marketplace Database</h3>
+      <p class="hs-summary">A relational database design for a freelance marketplace, with normalized entities and SQL-side business logic.</p>
+      <div class="hs-tags"><span class="tag">MySQL</span><span class="tag">SQL</span><span class="tag">ERD</span><span class="tag">Normalization</span><span class="tag">+3</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="freelance-marketplace-database">Details</button><a class="detail-btn" href="https://github.com/abduIwahid/Freelance-MarketPlace-Management-System" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">14 / 15</span>
+    </article><article class="hs-panel">
+      <div class="hs-word" aria-hidden="true">INVENTORY MANAGEMENT SYSTEM</div>
+      <div class="hs-shot hs-noshot"><span>Inventory Management System</span><small>Repository only, no live demo</small></div>
+      <h3 class="hs-name">Inventory Management System</h3>
+      <p class="hs-summary">A Java Swing inventory-management interface for products, stock, sales, and suppliers.</p>
+      <div class="hs-tags"><span class="tag">Java</span><span class="tag">Swing</span><span class="tag">NetBeans</span><span class="tag">File persistence</span><span class="tag">+1</span></div>
+      <div class="hs-links"><button class="detail-btn" data-detail="inventory-management-system">Details</button><a class="detail-btn" href="https://github.com/abduIwahid/Inventory-Management-System" target="_blank" rel="noreferrer noopener">GitHub ↗</a></div>
+      <span class="hs-count">15 / 15</span>
+    </article></div>
+  </div>
+</section>
+<div class="all-projects-cta"><a href="projects.html">All fifteen projects, in full ↗</a></div>
 <section class="principles rule-dashed">
   <div class="sec-head">
     <p class="eyebrow" data-fade>Working principles</p>
@@ -650,35 +928,26 @@ footer .lead{margin-top:2rem;max-width:44ch;font-size:1.375rem;line-height:1.45;
 
 <!-- ================= CONTACT FOOTER ================= -->
 <footer class="rule-dashed" id="contact">
-  <p class="eyebrow" data-fade>Let's build</p>
-  <h2 data-lines>
-    <span class="line"><span class="line-inner" style="--li:0">Have a problem</span></span>
-    <span class="line"><span class="line-inner" style="--li:1">worth thinking</span></span>
-    <span class="line"><span class="line-inner" style="--li:2">through?</span></span>
-  </h2>
+  <div class="footer-top">
+    <div><p class="eyebrow" data-fade>Have a useful problem?</p>
+    <h2 data-lines><span class="line"><span class="line-inner" style="--li:0">Let's make the next</span></span>
+    <span class="line"><span class="line-inner" style="--li:1">thing worth <span class="accent-serif">inspecting.</span></span></span></h2></div>
+    <a class="round-arrow" href="mailto:contact@abdulwahid.me" aria-label="Email Abdul Wahid">↗</a>
+  </div>
   <p class="lead" data-reveal>That's usually where I start. I read every message I'm sent.</p>
   <a class="email-link" href="mailto:contact@abdulwahid.me" data-reveal>contact@abdulwahid.me <span class="arr">↗</span></a>
-  <div class="ghost" aria-hidden="true" data-fade>WAHID</div>
-  <div class="footer-bar">
-    <div class="fb-brand">
-      <p class="sig">Abdul Wahid</p>
-      <p class="tag">Make the model. Question the result.</p>
-    </div>
-    <nav class="fb-social" aria-label="Social">
-      <ul>
-        <li><a href="https://github.com/abduIwahid" target="_blank" rel="noreferrer noopener">GitHub</a></li>
-        <li><a href="https://linkedin.com/in/abdu1wahid" target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
-        <li><a href="mailto:contact@abdulwahid.me">Email</a></li>
-        <li><a href="https://www.abdulwahid.me/CV.pdf" target="_blank" rel="noreferrer noopener">Download CV</a></li>
-        <li><a href="https://www.kaggle.com/abdulwahid1212" target="_blank" rel="noreferrer noopener">Kaggle</a></li>
-        <li><a href="https://leetcode.com/u/abdu1wahid/" target="_blank" rel="noreferrer noopener">LeetCode</a></li>
-        <li><a href="https://huggingface.co/abdu1wahid" target="_blank" rel="noreferrer noopener">Hugging Face</a></li>
-        <li><a href="https://medium.com/@abdu1wahid" target="_blank" rel="noreferrer noopener">Medium</a></li>
-        <li><a href="https://www.instagram.com/xabdulwahid" target="_blank" rel="noreferrer noopener">Instagram</a></li>
-      </ul>
+  <div class="footer-bottom">
+    <span>© 2026 Abdul Wahid</span>
+    <span class="note">Built around evidence, not hype.</span>
+    <nav class="flinks" aria-label="Footer">
+      <a href="https://github.com/abduIwahid" target="_blank" rel="noreferrer noopener">GitHub</a>
+      <a href="https://linkedin.com/in/abdu1wahid" target="_blank" rel="noreferrer noopener">LinkedIn</a>
+      <a href="mailto:contact@abdulwahid.me">Email</a>
+      <a href="cv.html">CV</a><a href="projects.html">Projects</a><a href="links.html">Links</a>
+      <a href="#top" class="back-top" data-scroll>Back to top ↑</a>
     </nav>
-    <p class="fb-legal">© 2026 Abdul Wahid. All rights reserved.</p>
   </div>
+  <div class="footer-wordmark" aria-hidden="true"><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:0ms">A</span></span><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:35ms">B</span></span><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:70ms">D</span></span><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:105ms">U</span></span><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:140ms">L</span></span><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:175ms">&nbsp;</span></span><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:210ms">W</span></span><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:245ms">A</span></span><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:280ms">H</span></span><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:315ms">I</span></span><span class="wm-letter"><span class="wm-letter-in" style="transition-delay:350ms">D</span></span></div>
 </footer>
 
 
@@ -897,13 +1166,13 @@ track.innerHTML = html;
 /* Works data + liquid plates (Kai zig-zag, Marcus LiquidImage) */
 var works = [
   {title:'WhyRisk', year:'2026', medium:'Explainable healthcare risk platform — three LightGBM models, SHAP explanations',
-   tags:'Python · LightGBM · SHAP · FastAPI', url:'https://whyrisk.vercel.app/welcome'},
+   tags:'Python · LightGBM · SHAP · FastAPI', url:'https://whyrisk.vercel.app/welcome', slug:'medisight-ai'},
   {title:'Apna Kiryana', year:'2026', medium:'WhatsApp ordering for a kiryana store — text, voice, photo of a list',
-   tags:'Python · Groq · Whisper · Next.js', url:'https://apna-kiryana.vercel.app'},
+   tags:'Python · Groq · Whisper · Next.js', url:'https://apna-kiryana.vercel.app', slug:'apna-kiryana'},
   {title:'Study Hub', year:'2026', medium:'Course material platform used by the whole FA24-BAI cohort',
-   tags:'Next.js · Supabase · Gemini', url:'https://fa24-bai.vercel.app'},
+   tags:'Next.js · Supabase · Gemini', url:'https://fa24-bai.vercel.app', slug:'study-hub'},
   {title:'Plan Banao', year:'2026', medium:'Scattered messages in, one validated hackathon plan out',
-   tags:'Python · Groq · JavaScript', url:'https://planbanao.vercel.app'}
+   tags:'Python · Groq · JavaScript', url:'https://planbanao.vercel.app', slug:'planbanao'}
 ];
 var grid = document.getElementById('worksGrid');
 works.forEach(function(w, i){
@@ -911,13 +1180,13 @@ works.forEach(function(w, i){
   var art = document.createElement('article');
   art.className = 'work'; art.setAttribute('data-reveal','');
   art.innerHTML =
-    '<figure class="liquid" data-liquid>' +
+    '<a class="plate-link" href="' + w.url + '" target="_blank" rel="noreferrer noopener" aria-label="Open the live site of ' + w.title + '"><figure class="liquid" data-liquid>' +
       '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liq' + i + '">' +
       '<feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/>' +
       '<feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/></filter></svg>' +
       '<img src="' + shot + '" alt="' + w.title + ' — ' + w.medium + '" loading="lazy" style="filter:url(#liq' + i + ')">' +
       '<div class="veil"></div><div class="glow"></div><div class="vignette"></div>' +
-    '</figure>' +
+    '</figure></a>' +
     '<figcaption><div><h3>' + w.title + '</h3><p class="medium">' + w.medium + '</p>' +
     '<p class="tags">' + w.tags + '</p></div><span class="year">' + w.year + '</span></figcaption>';
   grid.appendChild(art);
@@ -1269,6 +1538,160 @@ try {
     })(0);
   }
 } catch (e) { /* hero stands without WebGL */ }
+</script>
+<div id="pmodal" role="dialog" aria-modal="true" aria-label="Project details">
+  <div class="scrim"></div>
+  <div class="sheet"><button class="pm-close" aria-label="Close details">Close ✕</button><div class="pm-body"></div></div>
+</div>
+<script>window.PROJECTS=[{"slug": "apna-kiryana", "name": "Apna Kiryana", "category": "Applied AI", "kind": "Hackathon \u00b7 Conversational commerce", "summary": "A WhatsApp ordering system for a kiryana and wholesale store, built in one day at HackSphere '26 Round 2. Customers order by WhatsApp text, voice note, or a photo of a handwritten list; the system reads the order, checks live stock, applies bulk pricing and credit limits, and replies on WhatsApp, while risky orders (500 kg of sugar, duplicates, large credit from a new number) are stopped and routed to the owner. The model only reads; every price and rule is computed in code.", "problem": "A kiryana and wholesale shop takes its orders on WhatsApp, in whatever form the customer finds easiest: a typed message, a voice note, or a photo of a handwritten list, in English, Roman Urdu or Urdu. Each order has to be read, matched to real stock, priced at the right bulk rate, and checked against the customer's credit before it is promised. A wrong guess on quantity or price is the shop's money, so the system is not allowed to guess at all.", "role": "Team lead, Team AXIONS (with Abdul Moiz), GDG On Campus CUI Attock.", "status": "Built at HackSphere '26 Round 2, GDG On Campus CUI Attock, 5 Dec 2026. Placed 10th.", "featured": true, "stack": ["Python", "Groq", "Whisper", "Next.js", "Supabase", "Green API"], "highlights": ["WhatsApp orders accepted in three forms: typed text, voice notes transcribed with Whisper, and photos of handwritten lists read by a vision model", "Local units understood: dedh is 1.5, a paao is 250 g, a darjan is 12; orders can be placed in English, Roman Urdu or Urdu", "Live stock with exact-price substitutes: when the ordered milk was out of stock, the system offered the alternative and stated the exact Rs 20 saving", "Risk rules in code: quantity sanity, duplicates within 2 minutes, a credit-limit gate that routes large credit from a new number to the owner, and complaints sent straight to the owner", "Owner dashboard with a decision queue; a confirmed order can be edited by chat and reissued as invoice v2"], "approach": [{"title": "The models read", "body": "Three models only read: gpt-oss-20b extracts the order from text, Whisper large-v3 transcribes voice notes, and a vision model reads handwritten list photos. Each returns structured items; none of them touches a price."}, {"title": "The code decides", "body": "Matching against the catalogue, live stock, bulk pricing, per-customer credit limits and the final total are computed in deterministic Python, so every figure on the receipt is exact and auditable."}, {"title": "Risk stops at the owner", "body": "Quantity sanity checks, duplicate detection within 2 minutes, and the credit gate all run before confirmation. Anything doubtful is not guessed: it is routed to the owner's decision queue with the reason attached."}], "evidence": [{"label": "Tests", "value": "47/47 engine tests", "note": "The ordering engine's regression suite passes end to end: extraction, matching, pricing, edits and every risk rule."}, {"label": "Verified order", "value": "Rs 1,450 confirmed", "note": "2 kg Super Kernel Basmati rice plus milk, confirmed live; the out-of-stock milk was substituted with the exact Rs 20 saving stated to the customer."}, {"label": "Verified edit", "value": "Rs 1,870, invoice v2", "note": "The same order edited by chat (rice raised to 5 kg, eggs removed) and reissued as a second invoice version."}, {"label": "Channel", "value": "WhatsApp, live", "note": "Orders arrive and are answered on WhatsApp via the Green API; the owner sees them in a dashboard with a decision queue."}], "limitations": ["One store with a small seeded catalogue (6 products, 10 customers); it is a one-day hackathon build, not a multi-store platform.", "The WhatsApp ordering store is held in memory per session, so a server cold start resets an in-progress WhatsApp conversation.", "Product-photo recognition is less reliable than handwritten lists; a photo of a list is the dependable input."], "repo": "https://github.com/abduIwahid/apna-kiryana", "demo": "https://apna-kiryana.vercel.app", "accent": "orange"}, {"slug": "planbanao", "name": "Plan Banao", "category": "Applied AI", "kind": "Hackathon V2 \u00b7 Agent system", "summary": "An agent system built in one day at MTM Hackathon '26 that reads a pack of scattered messages: emails, WhatsApp texts and notices in English and Roman Urdu, and produces a complete, validated plan for a 4-hour hackathon: venue, schedule, food, judging and budget. The language model only reads; every decision and figure is computed and checked in code.", "problem": "Event details arrive scattered across messages that contradict and update each other. A useful plan has to reconcile them, respect every hard constraint, and stay valid when a plausible-sounding message is wrong.", "role": "Team lead and presenter, Team AXIONS (with Abdul Moiz and Jawad Hassan), GDG On Campus CUI Attock.", "status": "Built at MTM Hackathon '26 (V2), GDG On Campus CUI Wah, 18 Nov 2026.", "featured": true, "stack": ["Python", "Groq", "JavaScript", "Vercel"], "highlights": ["One command runs the whole system: the model extracts structured facts, and all planning arithmetic is deterministic code", "Six-check validator: budget, venue fit, food, judges, schedule, coverage; a message that would break a passing check is rejected with the reason printed", "Transactional updates: a new message is merged into a copy of the fact base first and rolled back if the plan would become invalid", "The same engine ported to a full web app: plan dashboard, what-if simulator, agent chat and clickable decision evidence"], "approach": [{"title": "The model reads", "body": "One extraction call turns raw message text into structured facts, each with its source message and date. A later message from the same sender supersedes the earlier one, and item names are matched flexibly so a correction replaces an entry instead of double-counting it."}, {"title": "The code decides", "body": "Teams, judges needed, people to feed, the cheapest venue that fits, the food tier, a schedule that sums exactly to the event length, and the full budget are computed in plain code, so every figure is exact and auditable."}, {"title": "Checks guard the plan", "body": "Six validation checks run after every build. An update that breaks a previously passing check, or imposes a quantity below a hard requirement, is rejected, the plan stays valid, and the reason is printed in the trace."}], "evidence": [{"label": "Sample pack result", "value": "Rs 547,400 of Rs 650,000", "note": "Plan produced from the brief's sample pack (177 people, Hall A); all six validation checks pass."}, {"label": "Runtime", "value": "\u22485 seconds", "note": "Full run against the brief's 2-minute limit; updates use at most 2 model calls against a limit of 5."}, {"label": "Tests", "value": "23/23 offline checks", "note": "Regression suite runs against a stub model: sample pack, budget change, the same change twice, and the plausible-but-wrong message (rejected, plan unchanged)."}, {"label": "Model", "value": "gpt-oss-20b via Groq", "note": "One small model for every call, as the brief's small-model bonus required."}], "limitations": ["On the unseen judging pack the venue check failed honestly (5 of 6): the step-free access requirement did not textually match the venue's ramp-access wording, so a cheaper non-compliant hall was selected and the validator flagged it.", "The system plans one event shape: a single-day hackathon. It is a one-day hackathon build, not a general event-planning platform."], "repo": "https://github.com/abduIwahid/planbanao", "demo": "https://planbanao.vercel.app", "accent": "orange"}, {"slug": "medisight-ai", "name": "WhyRisk", "category": "Machine Learning", "kind": "ML engineering \u00b7 Internship", "summary": "A live explainable healthcare risk platform: a LightGBM diabetes risk model trained on 70,692 health records (BRFSS), with patient\u2011level SHAP explanations and role\u2011based access for patients, doctors, and admins.", "problem": "Healthcare prediction work is not only about producing a score. Models need reproducible experiments, understandable feature contributions, and clear boundaries around what a prediction can and cannot say.", "role": "Designed and built as Machine Learning Intern (Remote) at Ezitech Institute (Eziline Software House); maintained and improved since.", "status": "Built during internship, Jul\u2013Sep 2026. Live and actively maintained.", "featured": true, "stack": ["Python", "LightGBM", "scikit-learn", "SHAP", "MLflow", "FastAPI", "Next.js", "TypeScript", "Supabase", "Docker"], "highlights": ["Model training and benchmarking across seven de-identified healthcare dataset domains", "SHAP-based explanation workflow exposed through a FastAPI service", "Experiment tracking with MLflow and an interface for reviewing model behaviour", "MLOps-oriented drift monitoring and retraining workflow documented in the project"], "approach": [{"title": "Prepare and compare", "body": "The workflow organizes dataset-specific preprocessing and classifier benchmarking, rather than treating different clinical prediction tasks as one interchangeable problem."}, {"title": "Track experiments", "body": "MLflow provides a record of model runs so evaluation can be compared and revisited instead of relying on notebook state."}, {"title": "Expose explanations", "body": "SHAP is used to inspect feature contributions. Explanations describe model behaviour; they are not clinical reasoning or proof of causality."}, {"title": "Serve the workflow", "body": "A FastAPI service connects model operations to a Next.js interface, with Supabase used for application data and supporting functionality."}], "evidence": [{"label": "Evaluation", "value": "0.8222 AUC\u2013ROC", "note": "LightGBM diabetes risk model on a held-out test split (BRFSS, 70,692 records); the live model card documents the full evaluation."}, {"label": "Score check", "value": "0.8222, not 0.83", "note": "Not the internship's 0.83. That was the best across seven datasets. This 0.8222 is the live model alone, on its held-out test split."}, {"label": "Datasets", "value": "7 domains", "note": "De-identified healthcare dataset domains described in project documentation."}, {"label": "Reproducibility", "value": "MLflow", "note": "Experiment tracking is part of the documented stack."}], "limitations": ["Results depend on the dataset, target definition, split strategy, and class balance; a single score should not be generalized across clinical use cases.", "The system is a technical project, not a certified medical device or a substitute for professional judgement.", "Dataset-level details and evaluation protocols should be reviewed in the repository before using results for research conclusions."], "repo": "https://github.com/abduIwahid/WhyRisk", "demo": "https://whyrisk.vercel.app/welcome", "accent": "orange"}, {"slug": "digitnet", "name": "DigitNet", "category": "Machine Learning", "kind": "Neural network \u00b7 From scratch", "summary": "A neural network written entirely by hand in NumPy, no TensorFlow, no scikit-learn, that reads handwritten digits live in the browser. Draw with the mouse, or in the air on your webcam, and watch every layer think. 98.97% on MNIST, plus a 'not a digit' class that rejects scribbles instead of guessing.", "problem": "Digit recognition is usually taught as a library call, and a standard classifier answers everything: draw a meaningless scribble and it still names a digit, confidently. Both hide what a neural network actually is, and what it does not know.", "role": "Network core, training pipeline and web integration; semester project team with Saeed Shah (demo) and Adan (report and testing).", "status": "Programming for AI (AIC270) semester project, COMSATS Attock, live demo, Nov 2026.", "featured": true, "stack": ["Python", "NumPy", "JavaScript", "MediaPipe Hands"], "highlights": ["Hand-written backpropagation, no ML libraries", "98.97% MNIST test accuracy", "'Not a digit' rejection class: 95.8% of unseen junk drawings refused", "Live neuron visualisation and webcam air-writing"], "approach": [{"title": "No libraries, by hand", "body": "The forward pass, softmax cross-entropy loss and backpropagation are implemented directly in NumPy: matrix multiplies, He initialisation and mini-batch gradient descent, with nothing between the mathematics and the code."}, {"title": "Taught the way MNIST was made", "body": "Every drawing is preprocessed exactly like the dataset: cropped to its bounding box, fitted into a 20\u00d720 box and centred by mass. Training on shifted and rotated copies lifted accuracy on simulated hand-drawn digits from 66% to 98.7%."}, {"title": "Allowed to say no", "body": "An eleventh output class is trained on tens of thousands of synthetic non-digit drawings: random strokes, shapes and half-erased digits, so the network can answer \"not a digit\" instead of forcing a guess, and the demo refuses any answer below 85% confidence."}], "evidence": [{"label": "Test accuracy", "value": "98.97% on MNIST", "note": "9,897 of the 10,000 held-out test digits classified correctly by the retrained ensemble; when it answers, it is right 99.94% of the time, and low-confidence drawings get a 'not sure' instead of a guess."}, {"label": "Rejection", "value": "95.8% of junk refused", "note": "Held-out non-digit drawings the model never trained on; only 0.12% of real digits are wrongly rejected."}, {"label": "Parameters", "value": "109,451", "note": "784 \u2192 128 \u2192 64 \u2192 11 fully connected network; the same trained weights run in Python and in the browser demo."}, {"label": "Training set", "value": "189,000 images", "note": "165,000 augmented digit images plus 24,000 synthetic non-digit drawings, trained for 12 epochs of mini-batch SGD."}], "limitations": ["Digits only: the network reads 0\u20139. Letters (EMNIST) are a documented extension, not part of this build.", "Softmax confidence is not certainty: a small share of unusual scribbles still passes the rejection class and the confidence gate, which is why the demo always shows the full probability bars instead of hiding them."], "repo": "https://github.com/abduIwahid/handwritten-digit-recognition", "demo": "https://drawdigits.vercel.app", "accent": "ink"}, {"slug": "relief-planner", "name": "Relief Planner", "category": "Applied AI", "kind": "Hackathon \u00b7 Optimization", "summary": "A relief-distribution planner built in one day at HackSphere '26 Round 1, placed 7th of 20+ teams with 88.5/100 and qualified for Round 2. A small language model extracts the operation's constraints from the brief; the plan itself, trucks, routes and warehouse allocation, is computed entirely in deterministic Python and passes eight self-checks before it is shown.", "problem": "A relief operation is briefed in prose: how many people, which warehouses, how many trucks, what each area needs. Turning that into a distribution plan by hand is slow arithmetic under pressure, and a plausible-sounding plan can still break a hard limit. The planner has to respect every constraint in the brief and show that it did.", "role": "Team lead, Team AXIONS (with Abdul Moiz), GDG On Campus CUI Attock.", "status": "Built at HackSphere '26 Round 1, CUI Attock, 4 Dec 2026. Placed 7th of 20+ teams (88.5/100).", "featured": true, "stack": ["Python", "Groq"], "highlights": ["One command runs the whole system: python relief-system/run.py takes a brief file and produces the plan", "Python standard library only; the model reads the brief in JSON mode and every figure in the plan is computed in code", "Eight self-checks run on every plan before it is shown", "Placed 7th of 20+ teams with 88.5/100 and qualified for Round 2"], "approach": [{"title": "The model reads", "body": "gpt-oss-20b via Groq, in JSON mode, extracts the operation's constraints from the brief: people, warehouses, trucks, and what each area needs. It returns structure only."}, {"title": "The code plans", "body": "Truck allocation, routes, and warehouse assignment are computed in deterministic Python from the standard library. The arithmetic is exact and can be re-run and audited."}, {"title": "Checks before it is shown", "body": "Eight self-checks run on every plan. A plan that fails one is not presented as valid."}], "evidence": [{"label": "Result", "value": "7th of 20+ teams, 88.5/100", "note": "HackSphere '26 Round 1, GDG On Campus CUI Attock, 4 Dec 2026; the score qualified the team for Round 2."}, {"label": "Plan quality", "value": "22/25", "note": "Judges' score for the distribution plan itself."}, {"label": "AI integration", "value": "22/25", "note": "Judges' score for how the model is integrated: it reads, the code decides."}, {"label": "Integrity", "value": "15/15 on efficiency and integrity", "note": "Full marks for efficiency and integrity; wrong-message handling scored 14/15, UI 8/10, presentation 7.5/10."}], "limitations": ["Built for one brief format in a one-day round; a differently structured brief would need the extraction step revisited.", "The live demo needs its Groq key configured before the extraction step can run."], "repo": "https://github.com/abduIwahid/combits-hackathon-2026", "demo": "https://combits-hackathon-2026.vercel.app", "accent": "orange"}, {"slug": "evently", "name": "Evently", "category": "Applied AI", "kind": "Product \u00b7 Event photo delivery", "summary": "A photo-delivery product for event photographers. Guests scan a QR code at the venue, take one selfie, and receive only the photos they appear in. Faces are indexed when the photographer uploads the gallery; the guest selfie is turned into a face descriptor on the phone itself and never uploaded, so guests find their photos without scrolling through thousands of strangers.", "problem": "A large event produces roughly 1,000 to 10,000 photos and 200 to 500 guests. Delivery today is one Drive or WhatsApp dump: every guest scrolls through everything, most find nothing, and many never look at all. The photographer gets no value back either: guests see the photos with no brand, no credit, and no path to book the studio for their own events, even though every guest is a future client.", "role": "Designed and built end to end as a personal product (solo).", "status": "Live, Dec 2026. Full demo live, including the indexing worker and guest selfie matching.", "featured": false, "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "pgvector", "face-api.js"], "highlights": ["Guests need no account and no app: scan the venue QR, take one selfie, get a personal gallery", "The guest selfie never leaves the phone as an image; only its 128-number face descriptor is sent, and guest descriptors are not stored after the search", "Every guest gallery carries the photographer's brand and a WhatsApp booking button, so delivery doubles as marketing", "Events expire on the retention the photographer chose (30, 60 or 90 days) and then purge photos and face data in full", "Bulk gallery upload with on-device resizing, so uploads stay fast on venue connections"], "approach": [{"title": "Index once, at upload", "body": "When the photographer uploads a gallery, a worker detects every face in every photo and stores the descriptors in PostgreSQL with pgvector. The expensive work happens once, before any guest arrives."}, {"title": "The selfie stays on the phone", "body": "The guest page computes the face descriptor in the browser with face-api.js. The photo itself is never uploaded and never stored; the server only compares numbers and returns the matching photos with short-lived signed links."}, {"title": "Precision over recall", "body": "The match threshold is tuned so a guest never receives someone else's photos. A missed photo is a retry; a wrong photo delivered is a privacy failure, so the tuning prefers missing."}], "evidence": [{"label": "Live product", "value": "evently-abdu1wahid.vercel.app", "note": "Photographer sign-up, brand settings, event creation with a printable QR standee, and bulk upload are live, and guest selfie matching works end to end; a public demo event is open for guests to try."}, {"label": "Privacy", "value": "Selfie never stored", "note": "Only the 128-number descriptor leaves the guest phone, and it is not kept after the search completes."}, {"label": "Retention", "value": "30/60/90-day expiry", "note": "Events purge their photos and face data automatically at the retention the photographer selected."}], "limitations": ["The indexing worker runs locally on demand rather than as a hosted always-on service, so a freshly uploaded gallery is indexed when the worker runs rather than the instant it uploads.", "Match quality depends on photo quality and group size; the threshold is a starting point (0.6) that gets tuned on a consented test set before any real event.", "The source repository is private while the product is in development; the live site is the public evidence."], "demo": "https://evently-abdu1wahid.vercel.app", "accent": "ink"}, {"slug": "tabletap", "name": "TableTap", "category": "Web Engineering", "kind": "Product \u00b7 Restaurant ordering", "summary": "A QR ordering system for restaurants. Every table gets its own QR code; guests open the menu on their phone, order without an app or account, call a waiter with one tap, and see the bill on the phone. The kitchen works from a live display (New, Cooking, Ready), and the owner runs tables, menu, stock and settings from one dashboard.", "problem": "Small and mid-size restaurants run on paper menus, shouted orders and a waiter bottleneck. Guests wait to order, wait to ask for the bill, and wait again to pay. Owners have no live view of orders, no stock visibility, and no systematic way to collect reviews.", "role": "Designed and built end to end as a personal product (solo).", "status": "In development, Dec 2026. Owner side built; guest ordering is the next phase.", "tag": "In Progress", "featured": false, "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL"], "highlights": ["Per-table QR codes with printable tent cards; the guest session token is hashed server-side, so a photographed QR cannot expose the seated table's bill", "Orders land as unconfirmed: the kitchen must confirm before anything is cooked, stocked out or billed, which closes the prank-order hole", "Menu with categories, photos, availability and dish-level stock with low-stock thresholds; edits are live for guests with no publish step", "Payment is the restaurant's own Raast, JazzCash or Easypaisa handle shown as a QR with the exact total, labelled honestly as the shop's payment ID rather than a gateway"], "approach": [{"title": "Guests never get accounts", "body": "Scanning the table QR mints a short-lived, hashed session for that table only. Ordering, waiter calls, the bill and the review all happen inside that one phone page."}, {"title": "The kitchen confirms first", "body": "A new order is a request, not a fact. Kitchen staff confirm it before it moves to Cooking and Ready, and only confirmed orders touch stock or the bill."}, {"title": "Money is computed on the server", "body": "Prices, totals and stock changes are server-side and integer-PKR; the phone only displays them. The same stock discipline runs in the owner dashboard."}], "evidence": [{"label": "Phase 1", "value": "Owner side built", "note": "Owner auth, onboarding, settings (logo, address, WiFi, payment handle, review link), tables with QR tent cards, menu and stock management, and the dashboard home; production build and lint pass."}, {"label": "Session security", "value": "Hashed table tokens", "note": "The QR carries an unguessable table slug; the session token itself is stored hashed, so a photo of the QR code cannot be replayed against another table."}], "limitations": ["Not deployed yet: guest ordering, the kitchen display and WhatsApp alerts are later phases. Phase 1 is verified locally (build, lint, smoke tests), not in production.", "There is no payment-gateway integration by design; online payment is the restaurant's own payment handle shown as a QR code.", "The source repository is private while the product is in development."], "accent": "orange"}, {"slug": "face-attendance", "name": "Face Attendance", "category": "Applied AI", "kind": "Computer vision \u00b7 Attendance", "summary": "A face-recognition attendance system for classrooms. A student registers with a live photo; to mark attendance they take a selfie on their phone, and the record is written only when the face matches the registered photo and live GPS is within the class radius set by the teacher. Proxy attendance fails by design.", "problem": "Roll calls eat class time, and paper or plain QR systems make proxy attendance trivial: a friend can sign or scan for someone who is not there. An attendance record is only worth anything if it proves the student was physically present.", "role": "Designed and built end to end (solo).", "status": "Live, Nov 2026. Demo database currently paused (free-tier inactivity); restore pending.", "tag": "Demo Paused", "featured": false, "stack": ["Next.js", "TypeScript", "Supabase", "face-api.js", "Geolocation API"], "highlights": ["Two proofs for one record: a face match (128-dimension descriptors, euclidean threshold 0.6, decided on the server) and live GPS inside the teacher's class radius, 100 m by default", "Exactly-one-face rule on both registration and verification selfies", "One PRESENT per student per day, enforced by the database, not just the interface", "Location is judged on an accuracy-aware effective distance, so indoor GPS drift does not fail students who are actually in the room", "Teacher log with PRESENT and FAILED rows, date filters, student management with real deletion, and an Excel (.xlsx) export"], "approach": [{"title": "Descriptor on the phone, decision on the server", "body": "The browser computes the face descriptor with face-api.js; the server compares it against the registered descriptor and makes the match decision, so the threshold cannot be tampered with from the client."}, {"title": "Location with its error bars", "body": "GPS is sampled several times and judged on effective distance (raw distance minus the reported accuracy), with a hard accuracy cap. A student inside the room with a drifting indoor fix still passes; a student outside does not."}, {"title": "Consent and deletion are features", "body": "Consent is asked before the camera opens, registration photos sit in a private bucket, and a teacher can delete a student's record, photo and history completely."}], "evidence": [{"label": "Verified on device", "value": "PRESENT confirmed", "note": "End-to-end test on a real phone: registration, selfie match and GPS radius produced a PRESENT record after the accuracy-aware GPS fix."}, {"label": "Tests", "value": "35/35 checks", "note": "The build test suite passed at the Phase 3 close, covering registration, verification, the teacher log and exports."}, {"label": "Export", "value": "Excel attendance log", "note": "Teachers filter the log by date and download it as an .xlsx file."}], "limitations": ["No liveness check in v1: a photograph of a face may pass the match, which is documented here rather than hidden.", "The demo database (Supabase free tier) is currently paused for inactivity, so sign-in and attendance writes are unavailable until it is restored; the site itself still loads.", "Rate limits are in-memory per instance in v1, so they reset when the serverless instance does."], "repo": "https://github.com/abduIwahid/face-attendence", "demo": "https://face-attendance-ai.vercel.app", "accent": "paper"}, {"slug": "study-hub", "name": "Study Hub", "category": "Web Engineering", "kind": "FA24-BAI", "summary": "The course-resource platform for my whole BS AI cohort: 93 files across 6 courses with search, filters, PWA support and AI-generated summaries, quizzes and viva questions for every document.", "problem": "Course materials can be scattered across multiple sources. Study Hub provides a single searchable place for students to find and revisit resources.", "role": "Personal/academic project; included in the owner-provided CV.", "status": "All Course Materials are Available", "featured": true, "stack": ["JavaScript", "PWA", "GitHub API", "Gemini API"], "highlights": ["Resources organized across six courses", "Search, type filters, favorites, and recently viewed items", "PWA support and password-protected admin workflow", "Optional AI-generated study summaries, quizzes, and viva questions"], "approach": [{"title": "Organize course content", "body": "A searchable resource catalogue gives course material consistent metadata and a simpler discovery flow."}, {"title": "Support revision", "body": "Study helpers can turn selected material into summaries and practice prompts; generated content should be checked against the source material."}], "evidence": [{"label": "Coverage", "value": "6 courses \u00b7 93 files", "note": "The full FA24-BAI fifth-semester course set, with AI summaries, quizzes and viva questions pre-generated for the files."}], "limitations": ["AI-generated summaries or questions may contain errors and require review.", "Resource availability depends on the configured content source and repository access.", "Do not expose administrative credentials or private course materials in a public deployment."], "repo": "https://github.com/abduIwahid/fa24-bai", "demo": "https://fa24-bai.vercel.app", "accent": "paper"}, {"slug": "nearsend", "name": "NearSend", "category": "Web Engineering", "kind": "Browser-to-browser file transfer", "summary": "Private nearby file sharing designed to move files between devices without accounts, cloud uploads, or share links.", "problem": "Moving a file from a phone to a laptop often involves sending it through an inbox or uploading it to a third-party service. NearSend explores a direct browser-to-browser path.", "role": "Personal project; public repository and live application.", "status": "File-Sharing Web Application", "featured": false, "stack": ["JavaScript", "WebRTC", "WebSocket", "Node.js", "PWA", "Vercel"], "highlights": ["Device discovery and pairing for devices on a shared Wi-Fi network or hotspot", "WebRTC data channels for direct transfer after signalling", "QR-based pairing and multi-file transfer interface", "Signalling service coordinates peers; file transfer is designed to happen peer-to-peer"], "approach": [{"title": "Discover and pair", "body": "The signalling layer helps devices find a room and exchange connection details. A QR code can make pairing more convenient."}, {"title": "Establish a peer connection", "body": "WebRTC negotiates a data channel between browsers where network conditions permit it."}, {"title": "Transfer chunks", "body": "File bytes move through the peer connection rather than being uploaded to a portfolio-owned file store."}], "evidence": [{"label": "Account", "value": "Not required", "note": "No user account is part of the current flow."}, {"label": "Transfer path", "value": "WebRTC", "note": "Peer-to-peer after signalling; network topology can affect connectivity."}, {"label": "Server role", "value": "Signalling", "note": "The server helps establish the connection rather than storing file contents."}], "limitations": ["Direct connectivity depends on browser support, firewall/NAT behaviour, and network conditions; some environments may need additional connectivity infrastructure.", "Do not send sensitive files over an untrusted device or network without independently evaluating the security model.", "The application should be tested on the actual device/browser pair before relying on it for a critical transfer."], "repo": "https://github.com/abduIwahid/NearSend", "demo": "https://share-any-file.vercel.app", "accent": "orange"}, {"slug": "predictly", "name": "Predictly", "category": "Applied AI", "kind": "Property intelligence \u00b7 Web app", "summary": "A real-estate valuation dashboard that combines market context with transparent, local image-quality signals.", "problem": "Property estimates are easy to present as precise even when inputs are incomplete. Predictly separates its estimate from image-derived signals and makes the supporting context visible.", "role": "Personal project; implementation and limitations are described in the public repository.", "status": "Real-Estate Valuation Web App", "featured": true, "stack": ["Python", "Flask", "Pillow", "JavaScript", "Leaflet"], "highlights": ["Property estimates for Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan", "Local image analysis for brightness, colour richness, contrast, and sharpness", "PDF report, historical-trend views, map exploration, and mortgage estimate", "Comparable listings and amenity adjustments are presented as contextual features, not independently verified market data"], "approach": [{"title": "Capture the property context", "body": "The interface gathers location and property details to build a structured estimate request."}, {"title": "Inspect image quality", "body": "Pillow-based image processing calculates visual properties such as brightness and sharpness. These are image signals, not a learned property-valuation model."}, {"title": "Present a range of context", "body": "Maps, trend views, and a report help users inspect the estimate and its assumptions in one place."}], "evidence": [{"label": "Image analysis", "value": "Local processing", "note": "Pillow-based image features; no external vision API is required for this analysis."}, {"label": "Coverage", "value": "6 cities", "note": "Cities listed in the project README."}, {"label": "Report", "value": "PDF export", "note": "The app includes a property report workflow."}], "limitations": ["The visual features are not a trained computer-vision valuation model.", "Comparable listings and market context may be illustrative or mocked; the estimate should not be treated as a certified appraisal.", "Property prices change over time and require verified, current market data for real decisions."], "repo": "https://github.com/abduIwahid/Predictly", "demo": "https://predict-home.vercel.app", "accent": "paper"}, {"slug": "customer-churn-prediction", "name": "Customer Churn Prediction", "category": "Machine Learning", "kind": "Classification \u00b7 Coursework", "summary": "A supervised-learning study comparing classification approaches for identifying customers who may leave a service.", "problem": "Retention teams need useful risk signals, but classifying churn requires more than selecting a model with a high headline accuracy. Precision, recall, F1, class balance, and the decision threshold all matter.", "role": "Team coursework project; model experimentation and analysis are represented in the public repository.", "status": "Customer Churn Prediction", "featured": true, "stack": ["Python", "Pandas", "NumPy", "scikit\u2011learn", "Matplotlib", "Seaborn"], "highlights": ["Data cleaning and exploratory analysis", "Compared Logistic Regression, Random Forest, and an MLP classifier", "Explored clustering as a complementary unsupervised view of customer groups", "Selected Logistic Regression for the reported baseline result"], "approach": [{"title": "Understand the data", "body": "Inspect feature types, missingness, distributions, and the churn label before fitting models."}, {"title": "Build baselines", "body": "Compare a linear model with tree-based and neural approaches to understand trade-offs in performance and interpretability."}, {"title": "Evaluate the right things", "body": "Report accuracy alongside F1 and other class-sensitive metrics so the model is not judged on a single number."}, {"title": "Keep the output actionable", "body": "The project is an educational prediction workflow; it does not claim to be a production retention platform."}], "evidence": [{"label": "Accuracy", "value": "84%", "note": "Owner-confirmed CV figure; verify exact split and evaluation setup in the repository before direct comparisons."}, {"label": "F1 score", "value": "71%", "note": "Owner-confirmed CV figure; F1 depends on the positive class and decision threshold."}, {"label": "Selected baseline", "value": "Logistic Regression", "note": "Reported as the selected model in the CV."}], "limitations": ["The reported values need to be interpreted in the context of the data split and class distribution.", "A coursework result is not evidence of production performance or causal drivers of churn.", "Clustering is exploratory and should not be interpreted as ground-truth customer segments without validation.", "The earlier hosted demo is offline; the repository holds the full analysis and results."], "repo": "https://github.com/abduIwahid/Churnex", "accent": "ink"}, {"slug": "smart-doctor-connect", "name": "Smart Doctor Connect", "category": "Applied AI", "kind": "Hackathon \u00b7 Healthcare", "summary": "A healthcare-assistance concept developed for the Mind to Machine 2026 AI hackathon.", "problem": "Healthcare information and service discovery can be fragmented. The project explores a more accessible digital entry point for people seeking assistance.", "role": "Hackathon participant project; implementation details and team contribution should be read from the repository.", "status": "Hackathon project", "featured": false, "stack": ["Web development", "AI-assisted workflows"], "highlights": ["Built as part of the Mind to Machine 2026 event at COMSATS Wah", "Healthcare-oriented user flow and service concept", "Public repository and live demo available for review"], "approach": [{"title": "Prototype the workflow", "body": "The project was developed in a hackathon setting, prioritizing a demonstrable user journey and working prototype."}], "evidence": [{"label": "Context", "value": "MTM V1", "note": "Mind to Machine AI Hackathon (V1), May 2026."}], "limitations": ["A hackathon prototype is not a clinically validated healthcare product.", "Specific model, data, and safety claims should only be made after reviewing the implementation and event deliverables."], "repo": "https://github.com/abduIwahid/Smart-Doctor-Connect", "demo": "https://smartdoctor-ai.vercel.app", "accent": "ink"}, {"slug": "freelance-marketplace-database", "name": "Freelance Marketplace Database", "category": "Database Systems", "kind": "Relational database \u00b7 Coursework", "summary": "A relational database design for a freelance marketplace, with normalized entities and SQL-side business logic.", "problem": "A marketplace has connected workflows for accounts, skills, projects, bids, and payments. The schema needs to represent these relationships while limiting duplication and preserving integrity.", "role": "Academic database project; source files document schema and SQL features.", "status": "Semester Project", "featured": false, "stack": ["MySQL", "SQL", "ERD", "Normalization", "Views", "Triggers", "Stored procedures"], "highlights": ["Marketplace entities for users, freelancers, clients, projects, bids, and payments", "Schema design and normalization work", "SQL views and procedural database features documented in the repository"], "approach": [{"title": "Model relationships", "body": "Separate entity responsibilities and represent relationships explicitly, including skills and project participation."}, {"title": "Enforce integrity", "body": "Use keys and constraints to keep records consistent, and SQL-side features to package recurring operations."}], "evidence": [{"label": "Core", "value": "Relational schema", "note": "MySQL project repository."}], "limitations": ["This is a database coursework project rather than a deployed commercial marketplace.", "Operational security, payment compliance, and production scale are outside the demonstrated scope."], "repo": "https://github.com/abduIwahid/Freelance-MarketPlace-Management-System", "accent": "paper"}, {"slug": "inventory-management-system", "name": "Inventory Management System", "category": "Web Engineering", "kind": "Java \u00b7 Desktop application", "summary": "A Java Swing inventory-management interface for products, stock, sales, and suppliers.", "problem": "Small inventory workflows need a clear way to review items and update stock-related records without navigating raw data files.", "role": "Academic Java project; repository contains the application source.", "status": "Semester Project", "featured": false, "stack": ["Java", "Swing", "NetBeans", "File persistence", "MySQL schema"], "highlights": ["Desktop GUI for inventory-oriented workflows", "Object-oriented Java class structure", "Text-file persistence in the application, with a separate MySQL script for database practice"], "approach": [{"title": "Build the user flow", "body": "Swing forms expose the core inventory operations through a desktop interface."}, {"title": "Persist the records", "body": "The current application uses text-file persistence; the separate SQL script is not presented as an integrated database backend."}], "evidence": [{"label": "Interface", "value": "Java Swing", "note": "Desktop GUI project."}], "limitations": ["The MySQL script is separate and should not be assumed to be connected to the desktop application.", "Production concerns such as multi-user concurrency, authorization, backups, and audit logs are not claimed."], "repo": "https://github.com/abduIwahid/Inventory-Management-System", "accent": "ink"}];</script>
+
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* modal menu */
+  var menu=document.getElementById('menu');
+  function lock(v){document.documentElement.classList.toggle('locked',v);}
+  if(menu){
+    document.getElementById('menuOpen').addEventListener('click',function(){menu.classList.add('open');lock(true);});
+    document.getElementById('menuClose').addEventListener('click',function(){menu.classList.remove('open');lock(false);});
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');lock(false);});});
+  }
+  /* reveals */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('[data-reveal],[data-fade],[data-lines],.footer-wordmark').forEach(function(el){io.observe(el);});
+  setTimeout(function(){document.querySelectorAll('[data-reveal],[data-fade],[data-lines],.footer-wordmark').forEach(function(el){el.classList.add('in-view');});},6000);
+  /* smooth anchors */
+  document.querySelectorAll('a[data-scroll]').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      var id=a.getAttribute('href'); if(id&&id[0]==='#'){var t=document.querySelector(id);
+        if(t){ev.preventDefault();t.scrollIntoView({behavior:reduced?'auto':'smooth'});}}
+    });
+  });
+  /* sliding window: vertical scroll -> panels translateX (vanilla, no CDN needed) */
+  var sec=document.querySelector('.hs-section'), track=document.querySelector('.hs-track'), bar=document.querySelector('.hs-progress span');
+  if(sec&&track){
+    var n=track.children.length, raf=0;
+    function render(){
+      raf=0;
+      if(innerWidth<768||reduced){track.style.transform='';return;}
+      var total=sec.offsetHeight-innerHeight;
+      var p=total>0?Math.min(1,Math.max(0,-sec.getBoundingClientRect().top/total)):0;
+      track.style.transform='translateX('+(-p*(n-1)*sec.clientWidth).toFixed(1)+'px)';
+      if(bar)bar.style.width=(p*100).toFixed(2)+'%';
+      track.querySelectorAll('.hs-word').forEach(function(w,i){
+        var seg=Math.min(1,Math.max(0,p*n-i+0.5));
+        w.style.transform='translate(calc(-50% + '+((0.5-seg)*240).toFixed(1)+'px),-50%)';
+      });
+    }
+    function onScroll(){if(!raf)raf=requestAnimationFrame(render);}
+    render(); addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll);
+  }
+  /* project detail modal */
+  var modal=document.getElementById('pmodal');
+  if(modal&&window.PROJECTS){
+    var body=modal.querySelector('.pm-body');
+    function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function open(slug){
+      var p=window.PROJECTS.filter(function(x){return x.slug===slug;})[0]; if(!p)return;
+      var h='<p class="pm-kind">'+esc(p.category)+' · '+esc(p.kind)+' · '+esc(p.status)+'</p>';
+      h+='<h3 class="pm-title">'+esc(p.name)+'</h3><p class="pm-summary">'+esc(p.summary)+'</p>';
+      h+='<div class="pm-grid"><div>';
+      h+='<section class="pm-sec"><h4>The problem</h4><p>'+esc(p.problem)+'</p></section>';
+      h+='<section class="pm-sec"><h4>Approach</h4><ul>'+p.approach.map(function(a){return '<li><strong>'+esc(a.title)+'.</strong> '+esc(a.body)+'</li>';}).join('')+'</ul></section>';
+      h+='</div><div>';
+      h+='<section class="pm-sec"><h4>Evidence</h4>'+p.evidence.map(function(e){return '<div class="pm-ev"><span>'+esc(e.label)+'</span><b>'+esc(e.value)+'</b></div><p style="padding:.3rem 0 .8rem">'+esc(e.note)+'</p>';}).join('')+'</section>';
+      h+='<section class="pm-sec"><h4>Limitations, stated plainly</h4><ul>'+p.limitations.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+'</ul></section>';
+      h+='<section class="pm-sec"><h4>Stack</h4><div class="pm-stack hs-tags" style="justify-content:flex-start;margin:0">'+p.stack.map(function(s){return '<span class="tag">'+esc(s)+'</span>';}).join('')+'</div></section>';
+      h+='</div></div><div class="pm-actions">';
+      if(p.demo)h+='<a class="dl-btn" href="'+esc(p.demo)+'" target="_blank" rel="noreferrer noopener">Open live site ↗</a>';
+      if(p.repo)h+='<a class="detail-btn" href="'+esc(p.repo)+'" target="_blank" rel="noreferrer noopener">GitHub ↗</a>';
+      h+='<a class="detail-btn" href="projects.html#'+esc(p.slug)+'">Full page</a></div>';
+      body.innerHTML=h; modal.classList.add('open'); lock(true);
+      modal.querySelector('.sheet').scrollTop=0;
+    }
+    function close(){modal.classList.remove('open');lock(false);}
+    document.querySelectorAll('[data-detail]').forEach(function(b){
+      b.addEventListener('click',function(ev){ev.preventDefault();open(b.getAttribute('data-detail'));});
+    });
+    modal.querySelector('.scrim').addEventListener('click',close);
+    modal.querySelector('.pm-close').addEventListener('click',close);
+    addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  }
+})();
+</script>
+
+<script>
+/* Curved 3D flow line: weaves behind the 4 featured cards, draws with scroll */
+(function(){
+  var sec=document.querySelector('.works'), svg=document.getElementById('flowline');
+  if(!sec||!svg)return;
+  var main=svg.querySelector('.fl-main'), glow=svg.querySelector('.fl-glow'),
+      head=svg.querySelector('.fl-head'), halo=svg.querySelector('.fl-halo');
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var len=0, shown=0, target=0, raf=0;
+  function build(){
+    var cards=sec.querySelectorAll('.work figure.liquid');
+    if(cards.length<2)return;
+    var sr=sec.getBoundingClientRect(), W=sec.clientWidth, H=sec.clientHeight;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var pts=[];
+    cards.forEach(function(c,i){
+      var r=c.getBoundingClientRect();
+      var cx=r.left-sr.left+r.width/2, cy=r.top-sr.top+r.height/2;
+      /* weave: exit toward the opposite side so the curve passes behind each card */
+      var side=(i%2===0)?-1:1;
+      var x=innerWidth<768? W*0.5+side*W*0.2 : Math.min(W-70,Math.max(70,cx+side*r.width*0.42));
+      pts.push([x,cy]);
+    });
+    /* entry from top, exit at bottom */
+    pts.unshift([pts[0][0], Math.max(0,pts[0][1]-cards[0].offsetHeight*0.9)]);
+    pts.push([pts[pts.length-1][0], Math.min(H,pts[pts.length-1][1]+cards[cards.length-1].offsetHeight*0.9)]);
+    /* Catmull-Rom -> cubic bezier */
+    var d='M '+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+    for(var i=0;i<pts.length-1;i++){
+      var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+      var c1=[p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6];
+      var c2=[p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6];
+      d+=' C '+c1[0].toFixed(1)+' '+c1[1].toFixed(1)+', '+c2[0].toFixed(1)+' '+c2[1].toFixed(1)+', '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+    }
+    main.setAttribute('d',d); glow.setAttribute('d',d);
+    len=main.getTotalLength();
+    main.style.strokeDasharray=len; glow.style.strokeDasharray=len;
+    draw(reduced?1:shown);
+  }
+  function draw(p){
+    if(!len)return;
+    var off=len*(1-p);
+    main.style.strokeDashoffset=off; glow.style.strokeDashoffset=off;
+    var pt=main.getPointAtLength(len*p);
+    head.setAttribute('cx',pt.x); head.setAttribute('cy',pt.y);
+    halo.setAttribute('cx',pt.x); halo.setAttribute('cy',pt.y);
+    var vis=p>0.001&&p<0.999?'visible':'hidden';
+    head.style.visibility=vis; halo.style.visibility=vis;
+  }
+  function progress(){
+    var r=sec.getBoundingClientRect(), vh=innerHeight;
+    /* start drawing as section enters, finish as its end reaches mid-viewport */
+    var total=r.height-vh*0.4;
+    return Math.min(1,Math.max(0,(vh*0.85-r.top)/Math.max(1,total)));
+  }
+  function tick(){
+    raf=0;
+    shown+=(target-shown)*0.12; /* spring-like smoothing */
+    if(Math.abs(target-shown)<0.0005)shown=target;
+    draw(shown);
+    if(shown!==target)raf=requestAnimationFrame(tick);
+  }
+  function onScroll(){
+    if(reduced){draw(1);return;}
+    target=progress();
+    if(!raf)raf=requestAnimationFrame(tick);
+  }
+  build(); shown=target=progress(); draw(reduced?1:shown);
+  addEventListener('scroll',onScroll,{passive:true});
+  var rz; addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){build();onScroll();},150);});
+  setTimeout(build,1200); /* after fonts/images settle */
+})();
 </script>
 </body>
 </html>
