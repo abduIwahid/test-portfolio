@@ -29,13 +29,13 @@ html{font-size:16px;background:var(--background)}
 @media (max-width:640px){html{font-size:4.444444vw}:root{--gutter:16px;--section:6rem}}
 html.locked{overflow:hidden;height:100%;position:relative}
 body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ul,ol{list-style:none}
 ::selection{background:var(--accent);color:var(--background)}
-main{position:relative;width:100%;overflow-x:hidden}
+main{position:relative;width:100%;overflow-x:clip}
 section{scroll-margin-top:6rem}
 .rule-dashed{border-top:1px dashed var(--line)}
 
@@ -226,13 +226,31 @@ body.loaded .scroll-cue{opacity:1}
   border:1px solid var(--accent);border-radius:9999px;color:var(--accent);text-decoration:none;font-weight:600;
   text-transform:uppercase;letter-spacing:.16em;font-size:.875rem;transition:background 300ms ease,color 300ms ease,transform 300ms var(--ease-expo)}
 .all-projects-cta a:hover{background:var(--accent);color:#08080a;transform:translateY(-2px)}
+.hs-shot .hs-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;
+  font-family:var(--font-display);font-size:1.75rem;text-transform:uppercase;color:var(--muted);
+  background:linear-gradient(160deg,#17171b,#0d0d10 70%)}
+.hs-shot img{position:relative;z-index:1}
 @media(max-width:767px){
-  .hs-sticky{position:static;height:auto;overflow:visible;padding:2rem 0}
-  .hs-track{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1rem}
-  .hs-track::-webkit-scrollbar{display:none}
-  .hs-panel{flex-basis:88vw;width:88vw;scroll-snap-align:center;padding:0 1rem}
-  .hs-progress{display:none}.hs-count{position:static;margin-top:1.5rem}.hs-hint{position:static;margin:0 auto 1rem;text-align:center}
+  /* pinned horizontal scroll on mobile too: vertical scroll (down AND up)
+     scrubs panels left<->right, same as desktop. Panel content sized to
+     fit one phone viewport inside the sticky frame. */
+  .hs-sticky{height:100svh}
+  .hs-panel{flex-basis:100vw;width:100vw;padding:0 1.25rem}
+  .hs-shot{width:min(86vw,24rem)}
   .hs-word{font-size:22vw}
+  .hs-name{font-size:clamp(1.75rem,9vw,2.5rem);margin-top:1.25rem}
+  .hs-summary{-webkit-line-clamp:3;font-size:.9375rem;margin-top:.75rem}
+  .hs-tags{margin-top:1rem}
+  .hs-links{margin-top:1.1rem;gap:.6rem}
+  .hs-progress{top:4.75rem}
+  .hs-count{bottom:1.25rem}
+  .hs-hint{bottom:1.25rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hs-section{height:auto!important}
+  .hs-sticky{position:static;height:auto;overflow:visible;padding:2rem 0}
+  .hs-track{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .hs-panel{scroll-snap-align:center}
 }
 /* detail modal */
 #pmodal{position:fixed;inset:0;z-index:80;visibility:hidden}
@@ -1573,7 +1591,7 @@ try {
     var n=track.children.length, raf=0;
     function render(){
       raf=0;
-      if(innerWidth<768||reduced){track.style.transform='';return;}
+      if(reduced){track.style.transform='';return;}
       var total=sec.offsetHeight-innerHeight;
       var p=total>0?Math.min(1,Math.max(0,-sec.getBoundingClientRect().top/total)):0;
       track.style.transform='translateX('+(-p*(n-1)*sec.clientWidth).toFixed(1)+'px)';
@@ -1585,6 +1603,16 @@ try {
     }
     function onScroll(){if(!raf)raf=requestAnimationFrame(render);}
     render(); addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll);
+    /* screenshot fallback: project name on a panel behind the image, so a
+       failed/slow mShots load never leaves a blank plate */
+    track.querySelectorAll('.hs-panel').forEach(function(panel){
+      var shot=panel.querySelector('.hs-shot'), name=panel.querySelector('.hs-name');
+      if(!shot||shot.classList.contains('hs-noshot'))return;
+      var fb=document.createElement('span'); fb.className='hs-fallback';
+      fb.textContent=name?name.textContent.trim():''; shot.appendChild(fb);
+      var img=shot.querySelector('img');
+      if(img)img.addEventListener('error',function(){img.style.display='none';});
+    });
   }
   /* project detail modal */
   var modal=document.getElementById('pmodal');
