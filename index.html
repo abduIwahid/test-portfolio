@@ -599,6 +599,126 @@ footer .lead{margin-top:2rem;max-width:44ch;font-size:1.375rem;line-height:1.45;
   </div>
 </footer>
 
+
+<style>
+/* ============ FLUID DEVICE TIERS (26 Dec 2026) ============
+   Distinct composition per device class, fluid within each tier:
+   mobile <640 · tablet 640-1024 · laptop >1024 · large >1440.
+   Everything scales with clamp/vw/svh/rem — nothing fixed. */
+/* base fluid fixes */
+#gl{width:100%;height:100%}
+.stat{container-type:inline-size}
+.stat .fig{font-size:min(7.5rem,33cqw);white-space:nowrap}
+.logo,.menu-btn,#menu .close,.nav-links a,.fb-social a,#menu .bottom .socials a,.email-link{
+  min-height:max(2.75rem,44px)}
+.nav-links a,.fb-social a,#menu .bottom .socials a,#menu .bottom .mail{display:inline-flex;align-items:center;min-height:max(2.75rem,44px)}
+#menu .close{display:inline-flex;align-items:center;padding-inline:.5rem}
+.faq-row button{min-height:max(2.75rem,44px)}
+#menu nav a{min-height:max(2.8125rem,45px);align-items:center}
+.email-link{padding-block:.6rem}
+.hero-portrait img{max-width:none}
+.marquee-track .item{font-size:min(3.25rem,11vw)}
+#preloader .counter{font-size:min(7.5rem,26vw)}
+footer h2{font-size:min(3.25rem,13vw)}
+@media(min-width:640px){footer h2{font-size:min(7.5rem,9vw)}}
+.email-link{font-size:min(1.75rem,6.4vw)}
+@media(min-width:640px){.email-link{font-size:min(3.25rem,4.6vw)}}
+
+/* ---- MOBILE / small screens (<640): stacked, name lifted above portrait ---- */
+@media(max-width:639px){
+  :root{--gutter:clamp(16px,4.5vw,20px)}
+  .hero-top{padding-top:5.5rem;gap:1.5rem}
+  .roles{font-size:clamp(1.55rem,8.6vw,2.1rem)}
+  .hero-desc{font-size:1rem;max-width:36ch}
+  .hero-name{font-size:min(13rem,34vw);bottom:13svh;transform:translateY(0)}
+  .hero-portrait{height:auto}.hero-portrait img{width:min(60vw,17rem);height:auto}
+  .scroll-cue{bottom:1.25rem}
+  .statement .passage{font-size:clamp(1.6rem,7.6vw,1.875rem)}
+  .works-grid{gap:3rem}
+  .sec-head h2{font-size:clamp(2rem,10vw,2.25rem)}
+  .step .idx{font-size:clamp(3.2rem,16vw,4.5rem)}
+  #menu nav .lbl{font-size:min(3rem,13.5vw)}
+  .fb-brand .sig{font-size:min(3.25rem,12vw)}
+}
+
+/* ---- TABLET / iPad (640-1024): two-column works, balanced hero ---- */
+@media(min-width:640px) and (max-width:1024px){
+  :root{--gutter:clamp(1.75rem,4vw,2.5rem);--section:7rem}
+  .hero-top{padding-top:6.5rem}
+  .roles{font-size:clamp(2.4rem,5.2vw,3.25rem)}
+  .hero-desc{max-width:21rem;font-size:1rem}
+  .hero-name{font-size:min(24rem,32vw);bottom:6svh;transform:translateY(0)}
+  .hero-portrait{height:auto}.hero-portrait img{width:min(54vw,30rem);height:auto}
+  .works-grid{grid-template-columns:repeat(2,1fr);column-gap:2rem;row-gap:3rem;margin-top:4rem}
+  .work:nth-child(even){margin-top:3rem}
+  .statement{padding:8rem var(--gutter)}
+  .about-right p{max-width:60ch}
+  .process-right,.faq-right{max-width:46rem}
+}
+
+/* ---- LAPTOP / desktop (>1024): approved composition, height-safe ---- */
+@media(min-width:1025px){
+  .hero-portrait{height:min(86svh,62vw)}.hero-portrait img{max-width:46vw}
+  .hero-name{font-size:min(28rem,30vw)}
+}
+
+/* ---- LARGE screens (>1440): content capped, margins breathe ---- */
+@media(min-width:1600px){
+  section,footer{padding-inline:max(var(--gutter),calc((100vw - 120rem)/2))}
+  .hero-top,header nav{padding-inline:max(var(--gutter),calc((100vw - 120rem)/2))}
+  .scroll-cue{left:max(var(--gutter),calc((100vw - 120rem)/2))}
+}
+
+/* ---- SHORT / landscape / zoomed viewports: hero fits height ---- */
+@media(max-height:560px){
+  .hero-top{padding-top:5rem;gap:1rem}
+  .roles{font-size:clamp(1.5rem,6svh,2.25rem)}
+  .hero-desc{font-size:.95rem}
+  .hero-name{font-size:min(20rem,26vw,46svh)}
+  .hero-portrait{height:74svh}
+  .scroll-cue{display:none}
+}
+</style>
+
+<style>
+/* ============ FIBONACCI RHYTHM + UX LAWS + 60-30-10 (26 Dec 2026) ============
+   Spacing/type follow Fibonacci steps (8/13/21/34/55/89/144 at 16px root):
+   eyebrow 13, body 17, lead 21, h3 28~34, section pad 144 (9rem), gaps 21/34/55.
+   60-30-10: 60% near-black base, 30% off-white text/surfaces, 10% orange
+   accent only (hero name, eyebrow dots, indices, hovers) — no orange surfaces. */
+:root{--fib-8:.5rem;--fib-13:.8125rem;--fib-21:1.3125rem;--fib-34:2.125rem;--fib-55:3.4375rem;--fib-89:5.5625rem}
+.eyebrow{gap:var(--fib-8);font-size:var(--fib-13)}
+.sec-head h2{margin-top:var(--fib-21)}
+.works-grid{gap:var(--fib-55)}
+@media(min-width:1024px){.works-grid{gap:0 var(--fib-34)}}
+.work figcaption{margin-top:var(--fib-21);padding-top:var(--fib-21)}
+.principles-grid{gap:var(--fib-34) var(--fib-55);margin-top:var(--fib-55)}
+.principle{padding-top:var(--fib-34)}
+.principle h3{margin-top:var(--fib-21)}
+.about-grid,.process-grid,.faq-grid{gap:var(--fib-55)}
+.facts{margin-top:var(--fib-55);padding-top:var(--fib-34);gap:var(--fib-21) var(--fib-34)}
+.step{padding-block:var(--fib-34)}
+@media(min-width:640px){.step{padding-block:var(--fib-55);gap:var(--fib-55)}}
+.stats{margin-top:var(--fib-55)}
+.stat{padding:var(--fib-34) 0;gap:var(--fib-13)}
+.community ul{margin-top:var(--fib-55)}
+.community li{padding-block:var(--fib-21)}
+.faq-row button{padding-block:var(--fib-34)}
+.faq-panel p{padding-bottom:var(--fib-34)}
+footer .lead{font-size:var(--fib-21);margin-top:var(--fib-34)}
+.email-link{margin-top:var(--fib-55)}
+.ghost{margin-top:var(--fib-89)}
+.marquee{padding:var(--fib-34) 0}
+.statement .eyebrow{margin-bottom:var(--fib-55)}
+.statement .sig{margin-top:var(--fib-55)}
+/* UX laws: visible focus (feedback), press feedback, clear hierarchy targets */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+button:active,.menu-btn:active,#menu nav a:active{transform:scale(.97)}
+.faq-row button:hover .q{color:var(--accent-2)}
+.faq-row .q{transition:color 300ms ease}
+.work figure.liquid{cursor:pointer}
+::selection{background:var(--accent);color:var(--background)}
+</style>
 <script>
 (function(){
 "use strict";
