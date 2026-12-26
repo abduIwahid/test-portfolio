@@ -28,6 +28,12 @@ html{font-size:16px;background:var(--background)}
 @media (max-width:1440px){html{font-size:1.111111vw}}
 @media (max-width:1024px){html{font-size:1.5625vw}}
 @media (max-width:640px){html{font-size:4.444444vw}:root{--gutter:16px;--section:6rem}}
+/* Laptop default = 75% browser-zoom look (Wadi): root rem scaled so 100% zoom
+   matches the proportions seen at 75%; vw/svh proportions already match browser
+   zoom, so only rem shrinks. Mobile/tablet (<1025px) untouched. */
+@media (min-width:1025px) and (max-width:1440px){html{font-size:.833333vw}}
+@media (min-width:1441px) and (max-width:1920px){html{font-size:.79vw}}
+@media (min-width:1921px){html{font-size:calc(4px + .5556vw)}}
 html.locked{overflow:hidden;height:100%;position:relative}
 body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
