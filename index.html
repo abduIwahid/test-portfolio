@@ -823,12 +823,14 @@ footer .lead{margin-top:2rem;max-width:44ch;font-size:1.375rem;line-height:1.45;
   <div class="sec-head">
     <p class="eyebrow" data-fade>Field notes</p>
     <h2 data-lines><span class="line"><span class="line-inner" style="--li:0">Writing for better <span class="accent-serif">decisions.</span></span></span></h2>
+    <p class="deck" style="color:var(--muted);line-height:1.65;margin-top:var(--fib-21);max-width:56ch">Short, research-informed notes on model evaluation, explainability, and responsible AI engineering.</p>
   </div>
   <div class="ledger" style="margin-top:var(--fib-55)">
-    <div class="write-row" data-reveal><span class="cat">Machine Learning</span><div><h3><a href="writing.html#feature-engineering-in-machine-learning">Feature Engineering in Machine Learning</a></h3><p class="deck">How encoding, scaling and created features moved Titanic accuracy from 60.89% to 80.45% — GDG On Campus AI/ML Team article, with Husna, Moazzam Ali and Areej.</p></div><span class="when">Dec 2026 · 5 min</span></div>
-    <div class="write-row" data-reveal style="--d:80ms"><span class="cat">Machine Learning</span><div><h3><a href="writing.html#accuracy-is-not-a-model-evaluation-plan">Accuracy is not a model evaluation plan</a></h3><p class="deck">A practical checklist for evaluating classifiers without hiding the trade-offs that matter.</p></div><span class="when">Oct 2026 · 6 min</span></div>
-    <div class="write-row" data-reveal style="--d:160ms"><span class="cat">Explainable AI</span><div><h3><a href="writing.html#what-explainability-can-and-cannot-tell-you">What explainability can, and cannot, tell you</a></h3><p class="deck">Feature attribution is a lens on model behaviour, not a shortcut to causality or trust.</p></div><span class="when">Oct 2026 · 5 min</span></div>
+    <div class="write-row" data-reveal><div class="write-meta"><span class="cat">Machine Learning</span><span class="when">5 min read</span></div><div class="write-main"><h3><a href="writing.html#feature-engineering-in-machine-learning">Feature Engineering in Machine Learning</a></h3><p class="deck">How simple steps like encoding and scaling help a model learn better, with Python code you can run. A GDG On Campus CUI Attock AI/ML Team article on the Titanic dataset.</p></div><a class="write-arrow" href="writing.html#feature-engineering-in-machine-learning" aria-label="Read Feature Engineering in Machine Learning">↗</a></div>
+    <div class="write-row" data-reveal style="--d:80ms"><div class="write-meta"><span class="cat">Machine Learning</span><span class="when">6 min read</span></div><div class="write-main"><h3><a href="writing.html#accuracy-is-not-a-model-evaluation-plan">Accuracy is not a model evaluation plan</a></h3><p class="deck">A practical checklist for evaluating classifiers without hiding the trade-offs that matter.</p></div><a class="write-arrow" href="writing.html#accuracy-is-not-a-model-evaluation-plan" aria-label="Read Accuracy is not a model evaluation plan">↗</a></div>
+    <div class="write-row" data-reveal style="--d:160ms"><div class="write-meta"><span class="cat">Explainable AI</span><span class="when">5 min read</span></div><div class="write-main"><h3><a href="writing.html#what-explainability-can-and-cannot-tell-you">What explainability can, and cannot, tell you</a></h3><p class="deck">Feature attribution is a lens on model behaviour, not a shortcut to causality or trust.</p></div><a class="write-arrow" href="writing.html#what-explainability-can-and-cannot-tell-you" aria-label="Read What explainability can, and cannot, tell you">↗</a></div>
   </div>
+  <a class="browse-writing" href="writing.html">Browse all writing ↗</a>
 </section>
 <section class="faq rule-dashed">
   <div class="faq-grid">
@@ -1049,14 +1051,24 @@ header.scrolled nav{background:rgba(8,8,10,.55);backdrop-filter:blur(14px);-webk
 .skill-group h3{font-size:var(--fib-13);text-transform:uppercase;letter-spacing:.2em;color:var(--muted)}
 .skill-group .items{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:var(--fib-13)}
 .skill-group .items span{border:1px solid var(--line-strong);border-radius:999px;padding:.45rem .9rem;font-size:.875rem}
-.write-row{display:grid;grid-template-columns:auto 1fr auto;gap:var(--fib-21);align-items:baseline;border-top:1px dashed var(--line);padding-block:var(--fib-34)}
+.write-row{display:grid;grid-template-columns:12rem minmax(0,1fr) 2.75rem;column-gap:var(--fib-34);row-gap:var(--fib-13);align-items:center;border-top:1px dashed var(--line);padding-block:var(--fib-34);padding-inline:var(--fib-21);margin-inline:calc(-1*var(--fib-21));transition:background .35s var(--ease-quart)}
 .write-row:last-child{border-bottom:1px dashed var(--line)}
-.write-row .cat{color:var(--accent);font-size:var(--fib-13);text-transform:uppercase;letter-spacing:.16em;white-space:nowrap}
+.write-row:hover{background:rgba(243,241,234,.04)}
+.write-meta{display:flex;flex-direction:column;gap:.35rem;font-size:var(--fib-13);text-transform:uppercase;letter-spacing:.16em;line-height:1.5}
+.write-meta .cat{color:var(--accent)}
+.write-meta .when{color:var(--muted);letter-spacing:.14em}
+.write-main{min-width:0}
 .write-row h3{font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(1.4rem,3.4vw,2.1rem);line-height:1.15}
-.write-row h3 a{color:var(--foreground);text-decoration:none}.write-row h3 a:hover{color:var(--accent-2)}
+.write-row h3 a{color:var(--foreground);text-decoration:none;transition:color .3s var(--ease-quart)}
+.write-row:hover h3 a,.write-row h3 a:focus-visible{color:var(--accent-2)}
 .write-row .deck{color:var(--muted);line-height:1.6;margin-top:.5rem;max-width:64ch}
-.write-row .when{color:var(--muted);font-size:var(--fib-13);text-transform:uppercase;letter-spacing:.14em;text-align:right;white-space:nowrap}
-@media(max-width:639px){.write-row{grid-template-columns:1fr}.write-row .when{text-align:left}}
+.article-status{display:inline-flex;margin-top:var(--fib-13);padding:.3rem .65rem;border:1px solid rgba(232,100,27,.45);border-radius:999px;background:rgba(232,100,27,.12);color:var(--accent-2);font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.write-arrow{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px dashed var(--line-strong);border-radius:50%;color:var(--foreground);text-decoration:none;font-size:1rem;transition:background .3s var(--ease-quart),border-color .3s var(--ease-quart),transform .3s var(--ease-quart)}
+.write-row:hover .write-arrow{background:rgba(232,100,27,.14);border-color:var(--accent);transform:scale(1.06)}
+.browse-writing{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;margin-top:var(--fib-21);color:var(--accent-2);font-size:.8125rem;text-transform:uppercase;letter-spacing:.14em;text-decoration:none}
+.browse-writing:hover{text-decoration:underline}
+@media(max-width:1023px){.write-row{grid-template-columns:10.5rem minmax(0,1fr) 2.75rem}}
+@media(max-width:639px){.write-row{grid-template-columns:minmax(0,1fr) 2.75rem;padding-inline:var(--fib-13);margin-inline:calc(-1*var(--fib-13))}.write-meta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:.35rem 1rem}.write-main{grid-column:1}.write-arrow{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.line-inner{transform:none!important}}
 </style>
 <script>
