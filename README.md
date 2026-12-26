@@ -1,2 +1,18 @@
 # test-portfolio
-Test portfolio — combined GetLayers reference build, authentic content
+
+Test build of Abdul Wahid's new portfolio, combining copied components from
+six GetLayers reference sites — Kai Nomura (editorial dashed grid, line/word
+reveals, zig-zag works, sticky process, FAQ, modal menu, ghost wordmark),
+Marcus Vane (dark cinematic, preloader counter, giant name behind portrait,
+marquee, liquid-image hover, impact stats), and the earlier 3D refs
+(Laocoön / Lumora / Soda / KIMI — Three.js particle field, scroll-reactive).
+
+Single self-contained `index.html` + `portrait.png`. No build step.
+Libraries via CDN: Lenis (smooth scroll), anime.js v4 (spring physics),
+Three.js (hero particle field). Fonts: Anton, Onest, Playfair Display.
+
+Accent is Wadi's brand orange `#e8641b` in place of the Marcus red.
+All content is authentic: WhyRisk, Apna Kiryana, Study Hub, Plan Banao,
+DigitNet 98.97%, AUC 0.83, CGPA 3.46, Ezitech internship, DevFest 2026.
+
+Main portfolio repo is untouched; this is the test copy for review.

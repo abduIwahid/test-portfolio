@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdul Wahid — AI/ML Developer</title>
+<meta name="description" content="Abdul Wahid builds explainable ML systems, honest evaluation, and the software around them. BS Artificial Intelligence, COMSATS Attock.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS / SHELL (Marcus Vane base + Kai Nomura editorial) ============ */
+:root{
+  --background:#08080a; --foreground:#f3f1ea; --surface:#111114; --surface-2:#17171b;
+  --muted:#807f78; --line:rgba(243,241,234,.1); --line-strong:rgba(243,241,234,.22);
+  --accent:#e8641b; --accent-2:#ff8a3d;
+  --gutter:2.5rem; --section:9rem;
+  --font-display:"Anton",sans-serif; --font-sans:"Onest",sans-serif; --font-serif:"Playfair Display",serif;
+  --ease-expo:cubic-bezier(.16,1,.3,1); --ease-quart:cubic-bezier(.165,.84,.44,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;background:var(--background)}
+@media (max-width:1920px){html{font-size:.833333vw}}
+@media (max-width:1440px){html{font-size:1.111111vw}}
+@media (max-width:1024px){html{font-size:1.5625vw}}
+@media (max-width:640px){html{font-size:4.444444vw}:root{--gutter:16px;--section:6rem}}
+html.locked{overflow:hidden;height:100%;position:relative}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+::selection{background:var(--accent);color:var(--background)}
+main{position:relative;width:100%;overflow-x:hidden}
+section{scroll-margin-top:6rem}
+.rule-dashed{border-top:1px dashed var(--line)}
+
+/* Eyebrow (Marcus dot + Kai label) */
+.eyebrow{display:flex;align-items:center;gap:.75rem;font-size:.8125rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:9999px;background:var(--accent);flex:none}
+.accent-serif{font-family:var(--font-serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+
+/* Section heading (Kai line-reveal, Playfair) */
+.sec-head h2{font-family:var(--font-serif);font-weight:400;letter-spacing:-.01em;line-height:1.12;
+  font-size:2.25rem;max-width:18ch;margin-top:1.5rem}
+@media(min-width:640px){.sec-head h2{font-size:3rem}}
+@media(min-width:1024px){.sec-head h2{font-size:4.5rem}}
+
+/* ============ REVEAL SYSTEM (spring feel, vanilla) ============ */
+.line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.line-inner{display:block;transform:translateY(110%);opacity:0;
+  transition:transform 1000ms var(--ease-expo),opacity 1000ms var(--ease-expo);
+  transition-delay:calc(var(--li,0)*90ms)}
+.in-view .line-inner,.line-inner.in-view{transform:translateY(0);opacity:1}
+[data-reveal]{opacity:0;transform:translateY(2.5rem);
+  transition:opacity 720ms var(--ease-expo),transform 720ms var(--ease-expo);
+  transition-delay:var(--d,0ms)}
+[data-reveal].in-view{opacity:1;transform:translateY(0)}
+[data-fade]{opacity:0;transition:opacity 640ms var(--ease-expo);transition-delay:var(--d,0ms)}
+[data-fade].in-view{opacity:1}
+.word{display:inline-block;opacity:0;transform:translateY(.8rem);
+  transition:opacity 720ms var(--ease-quart),transform 720ms var(--ease-quart);
+  transition-delay:calc(var(--wi,0)*var(--wstagger,18ms))}
+.in-view .word{opacity:1;transform:translateY(0)}
+
+/* ============ PRELOADER (Marcus) ============ */
+#preloader{position:fixed;inset:0;z-index:100;background:var(--background);
+  display:flex;padding:var(--gutter);flex-direction:column;align-items:flex-start;
+  justify-content:flex-end;gap:.75rem;transition:transform 650ms cubic-bezier(.22,1,.36,1)}
+@media(min-width:640px){#preloader{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:1rem}}
+#preloader .brand{font-family:var(--font-display);font-size:1.75rem;text-transform:uppercase;
+  line-height:1;letter-spacing:-.01em;transition:opacity 300ms ease}
+#preloader .counter{font-family:var(--font-display);font-size:7.5rem;line-height:1;
+  font-variant-numeric:tabular-nums;transition:opacity 300ms ease}
+#preloader .counter .pct{color:var(--accent)}
+#preloader.fading .brand,#preloader.fading .counter{opacity:0}
+#preloader.wipe{transform:translateY(-100%)}
+#preloader.done{display:none}
+
+/* ============ NAV (Marcus badge + Kai mix-blend) ============ */
+header{position:fixed;inset-inline:0;top:0;z-index:50;color:#fff;mix-blend-mode:difference;pointer-events:none}
+header nav{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem var(--gutter)}
+.logo{display:flex;align-items:center;gap:.75rem}
+.logo .badge{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:9999px;
+  border:1px solid rgba(255,255,255,.45);font-weight:600;letter-spacing:-.01em;font-size:.9rem}
+.logo .name{display:none;font-size:.8125rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:.22em;color:rgba(255,255,255,.75)}
+@media(min-width:640px){.logo .name{display:block}}
+.nav-links{display:none;gap:2.5rem}
+@media(min-width:768px){.nav-links{display:flex}}
+.nav-links a{position:relative;font-size:.8125rem;font-weight:500;text-transform:uppercase;
+  letter-spacing:.18em;color:rgba(255,255,255,.75);transition:color 300ms ease}
+.nav-links a:hover{color:#fff}
+.nav-links a::after{content:"";position:absolute;bottom:-.25rem;left:0;height:1px;width:0;
+  background:var(--accent);transition:width 400ms var(--ease-expo)}
+.nav-links a:hover::after{width:100%}
+.menu-btn{display:flex;align-items:center;gap:.9rem;font-size:.8125rem;font-weight:500;
+  text-transform:uppercase;letter-spacing:.16em}
+.menu-btn .bars{display:flex;flex-direction:column;gap:.375rem}
+.menu-btn .bars i{display:block;height:1px;width:1.5rem;background:#fff}
+
+/* ============ MODAL MENU (Kai) ============ */
+#menu{position:fixed;inset:0;z-index:60;color:#fff;visibility:hidden}
+#menu .panel{position:absolute;inset:0;background:#0d0d0f;transform-origin:top;
+  transform:scaleY(0);transition:transform 600ms cubic-bezier(.22,1,.36,1)}
+#menu.open{visibility:visible}
+#menu.open .panel{transform:scaleY(1)}
+#menu .content{position:relative;height:100%;display:flex;flex-direction:column;
+  padding:1.5rem var(--gutter) 2.5rem;opacity:0;transition:opacity 300ms ease 120ms}
+#menu.open .content{opacity:1}
+#menu .top{display:flex;justify-content:space-between;align-items:center}
+#menu .top .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.28em;color:rgba(255,255,255,.4)}
+#menu .close{font-size:.75rem;text-transform:uppercase;letter-spacing:.18em}
+#menu .close:hover{color:rgba(255,255,255,.65)}
+#menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.5rem}
+#menu nav a{display:flex;align-items:baseline;gap:1.25rem;opacity:0;transform:translateY(1.5rem);
+  transition:opacity 520ms var(--ease-expo),transform 520ms var(--ease-expo);
+  transition-delay:calc(180ms + var(--mi,0)*70ms)}
+#menu.open nav a{opacity:1;transform:translateY(0)}
+#menu nav .idx{width:2rem;font-size:.875rem;color:rgba(255,255,255,.55);flex:none}
+#menu nav .lbl{font-family:var(--font-serif);font-size:3rem;line-height:1.1}
+@media(min-width:640px){#menu nav .lbl{font-size:3.75rem}}
+@media(min-width:1024px){#menu nav .lbl{font-size:4.5rem}}
+#menu nav a:hover .lbl{font-style:italic;color:var(--accent-2)}
+#menu .bottom{border-top:1px dashed var(--line);padding-top:2rem;display:flex;flex-direction:column;gap:1.25rem}
+@media(min-width:640px){#menu .bottom{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+#menu .bottom .mail{font-size:1.125rem}
+#menu .bottom .loc{font-size:.875rem;color:rgba(255,255,255,.6);margin-top:.35rem}
+#menu .bottom .socials{display:flex;gap:1.75rem;font-size:.875rem;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.6)}
+#menu .bottom .socials a:hover{color:#fff}
+
+/* ============ HERO (Marcus signature + Three.js field) ============ */
+.hero{position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-top{position:relative;z-index:30;display:flex;flex-direction:column;gap:2rem;
+  padding:7rem var(--gutter) 0}
+@media(min-width:640px){.hero-top{flex-direction:row;align-items:flex-start;justify-content:space-between;padding-top:8rem}}
+.roles{font-family:var(--font-display);text-transform:uppercase;line-height:1.05;
+  letter-spacing:-.01em;font-size:1.75rem;font-weight:400}
+@media(min-width:640px){.roles{font-size:3.25rem}}
+.roles .line-inner{transition-duration:760ms;transition-delay:calc(200ms + var(--li,0)*80ms)}
+body.loaded .roles .line-inner{transform:translateY(0);opacity:1}
+.hero-desc{max-width:26rem;font-size:1.0625rem;line-height:1.6;color:var(--muted);
+  opacity:0;transform:translateY(16px);transition:opacity 520ms var(--ease-expo) 400ms,transform 520ms var(--ease-expo) 400ms}
+@media(min-width:640px){.hero-desc{text-align:right}}
+body.loaded .hero-desc{opacity:1;transform:translateY(0)}
+.hero-name{position:absolute;inset-inline:0;bottom:0;z-index:10;transform:translateY(6%);
+  display:flex;flex-direction:column;align-items:center;font-family:var(--font-display);
+  text-transform:uppercase;line-height:.78;letter-spacing:-.01em;color:var(--accent);
+  font-size:min(13rem,33vw);pointer-events:none;user-select:none}
+@media(min-width:640px){.hero-name{font-size:min(28rem,30vw)}}
+.hero-name .nline{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero-name .ltr{display:inline-block;transform:translateY(100%);opacity:0}
+body.loaded .hero-name .ltr{animation:ltr-rise 900ms var(--ease-expo) forwards;
+  animation-delay:calc(var(--ld,0ms) + var(--i,0)*52ms)}
+@keyframes ltr-rise{to{transform:translateY(0);opacity:1}}
+.hero-portrait{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:20;
+  height:56svh;pointer-events:none;opacity:0;transition:opacity 900ms var(--ease-expo) 250ms}
+@media(min-width:640px){.hero-portrait{height:86svh}}
+body.loaded .hero-portrait{opacity:1}
+.hero-portrait img{height:100%;width:auto;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 1.5rem 3rem rgba(0,0,0,.55))}
+.hero-melt{position:absolute;inset-inline:0;bottom:0;z-index:21;height:26vh;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,var(--background))}
+.scroll-cue{position:absolute;bottom:2rem;left:var(--gutter);z-index:30;display:flex;align-items:center;
+  gap:.75rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted);
+  opacity:0;transition:opacity 640ms var(--ease-expo) 900ms}
+body.loaded .scroll-cue{opacity:1}
+.scroll-cue::before{content:"";width:2.5rem;height:1px;background:var(--accent)}
+
+/* ============ MARQUEE (Marcus) ============ */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2rem 0}
+.marquee-track{display:flex;width:max-content;flex-wrap:nowrap;animation:marquee 22s linear infinite}
+.marquee-track .item{display:flex;align-items:center;font-family:var(--font-display);
+  font-size:3.25rem;text-transform:uppercase;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+.marquee-track .dot{margin-inline:2rem;width:.625rem;height:.625rem;border-radius:9999px;background:var(--accent);flex:none}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<style>
+/* ============ STATEMENT (Kai) ============ */
+.statement{padding:7rem var(--gutter)}
+@media(min-width:1024px){.statement{padding:10rem var(--gutter)}}
+.statement .inner{max-width:80rem;margin-inline:auto}
+.statement .eyebrow{margin-bottom:3rem}
+.statement .passage{font-family:var(--font-serif);font-size:1.875rem;line-height:1.3}
+@media(min-width:640px){.statement .passage{font-size:2.25rem}}
+@media(min-width:1024px){.statement .passage{font-size:3rem;line-height:1.25}}
+.statement .passage{--wstagger:30ms}
+.statement .sig{margin-top:3rem;font-family:var(--font-serif);font-style:italic;
+  font-size:1.25rem;color:var(--muted)}
+
+/* ============ WORKS (Kai zig-zag + Marcus liquid) ============ */
+.works{padding:var(--section) var(--gutter)}
+.works-grid{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:4rem}
+@media(min-width:1024px){
+  .works-grid{margin-top:6rem;grid-template-columns:repeat(12,1fr);column-gap:2rem;row-gap:0}
+  .work{grid-column:1/span 7}
+  .work:nth-child(even){grid-column:6/span 7;margin-top:6rem}
+}
+.work figure.liquid{position:relative;overflow:hidden;background:var(--surface);
+  aspect-ratio:16/11;border-radius:.125rem;will-change:transform}
+.work figure.liquid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.work .veil{position:absolute;inset:0;background:var(--background);mix-blend-mode:color;
+  opacity:.88;pointer-events:none;transition:opacity 380ms ease-out}
+.work .glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 380ms ease-out;
+  background:linear-gradient(120deg,transparent 30%,rgba(232,100,27,.35) 50%,transparent 70%)}
+.work .vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 120% at 50% 120%,rgba(8,8,10,.7),transparent 60%)}
+@media(hover:hover) and (min-width:769px){
+  .work:hover .veil{opacity:0}
+  .work:hover .glow{opacity:1}
+}
+.work figcaption{border-top:1px dashed var(--line);margin-top:1.5rem;padding-top:1.25rem;
+  display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem}
+.work h3{font-size:1.25rem;font-weight:500;transition:color 340ms ease-out}
+.work:hover h3{color:var(--accent)}
+.work .medium{font-size:.875rem;color:var(--muted);margin-top:.25rem;line-height:1.55;max-width:44ch}
+.work .year{font-family:var(--font-serif);font-size:1rem;flex:none}
+.work .tags{margin-top:.75rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+
+/* ============ PRINCIPLES (Kai) ============ */
+.principles{background:var(--surface);padding:var(--section) var(--gutter)}
+.principles-grid{margin-top:4rem;display:grid;grid-template-columns:1fr;gap:2.5rem 3rem}
+@media(min-width:640px){.principles-grid{grid-template-columns:repeat(3,1fr)}}
+.principle{border-top:1px dashed var(--line);padding-top:2rem;display:flex;flex-direction:column}
+.principle .idx{font-family:var(--font-serif);font-size:1.5rem;color:var(--accent)}
+.principle h3{margin-top:1.5rem;font-size:1.25rem;font-weight:500;line-height:1.25}
+.principle p{margin-top:.75rem;font-size:1rem;line-height:1.625;color:var(--muted)}
+
+/* ============ ABOUT (Kai) ============ */
+.about{padding:var(--section) var(--gutter)}
+.about-grid{display:grid;grid-template-columns:1fr;gap:3rem}
+@media(min-width:1024px){.about-grid{grid-template-columns:repeat(12,1fr);column-gap:2rem}
+  .about-left{grid-column:1/span 7}.about-right{grid-column:8/span 5}}
+.about h2{font-family:var(--font-serif);font-weight:400;letter-spacing:-.01em;line-height:1.1;
+  font-size:2.25rem;max-width:20ch;margin-top:2rem}
+@media(min-width:640px){.about h2{font-size:3rem}}
+@media(min-width:1024px){.about h2{font-size:3.75rem}}
+.about-right p{max-width:52ch;font-size:1rem;line-height:1.625;color:var(--muted);--wstagger:10ms}
+.about-right p+p{margin-top:1.5rem}
+.facts{margin-top:4rem;border-top:1px dashed var(--line);padding-top:2.5rem;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem 2rem}
+@media(min-width:640px){.facts{grid-template-columns:repeat(4,1fr)}}
+.facts dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.facts dd{margin-top:.5rem;font-size:1rem}
+
+/* ============ PROCESS (Kai sticky) ============ */
+.process{padding:var(--section) var(--gutter)}
+.process-grid{display:grid;grid-template-columns:1fr;gap:3rem}
+@media(min-width:1024px){.process-grid{grid-template-columns:repeat(12,1fr);column-gap:2rem}
+  .process-left{grid-column:1/span 5}.process-right{grid-column:6/span 7}
+  .process-sticky{position:sticky;top:8rem}}
+.step{border-top:1px dashed var(--line);padding-block:2.5rem;display:flex;flex-direction:column;gap:1rem}
+@media(min-width:640px){.step{flex-direction:row;gap:3rem;padding-block:3rem}}
+.step .idx{font-family:var(--font-serif);font-size:4.5rem;line-height:1;color:rgba(243,241,234,.3)}
+@media(min-width:640px){.step .idx{font-size:6rem}}
+.step h3{font-size:1.5rem;font-weight:500}
+@media(min-width:1024px){.step h3{font-size:1.875rem}}
+.step p{margin-top:1rem;max-width:48ch;font-size:1.125rem;line-height:1.625;color:var(--muted)}
+@media(min-width:640px){.step .body{padding-top:.75rem}}
+
+/* ============ IMPACT (Marcus stats) ============ */
+.impact{padding:var(--section) var(--gutter)}
+.stats{margin-top:4rem;display:grid;grid-template-columns:1fr;border-top:1px solid var(--line)}
+@media(min-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{display:flex;flex-direction:column;gap:1rem;border-bottom:1px solid var(--line);padding:2.5rem 0}
+@media(min-width:1024px){.stat{padding:3rem 0}}
+@media(min-width:640px){.stat:nth-child(even){border-left:1px solid var(--line);padding-left:2rem}}
+@media(min-width:1024px){
+  .stat:nth-child(even){border-left:0;padding-left:0}
+  .stat:not(:nth-child(4n+1)){border-left:1px solid var(--line);padding-left:2rem}
+}
+.stat .fig{font-family:var(--font-display);font-size:7.5rem;line-height:1;letter-spacing:-.01em;
+  transition:color 340ms ease-out}
+.stat:hover .fig{color:var(--accent)}
+.stat .lbl{max-width:20ch;font-size:1.0625rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+
+/* ============ COMMUNITY (Kai exhibitions) ============ */
+.community{background:var(--surface);padding:var(--section) var(--gutter)}
+.community ul{margin-top:4rem;display:grid;grid-template-columns:1fr}
+@media(min-width:640px){.community ul{grid-template-columns:repeat(2,1fr);column-gap:3rem}}
+@media(min-width:1024px){.community ul{grid-template-columns:repeat(3,1fr)}}
+.community li{border-top:1px dashed var(--line);padding-block:1.5rem;display:flex;align-items:baseline;gap:1.25rem}
+.community .idx{font-family:var(--font-serif);font-size:.875rem;color:var(--muted)}
+.community .venue{font-family:var(--font-serif);font-size:1.25rem}
+@media(min-width:1024px){.community .venue{font-size:1.5rem}}
+
+/* ============ FAQ (Kai accordion) ============ */
+.faq{padding:var(--section) var(--gutter)}
+.faq-grid{display:grid;grid-template-columns:1fr;gap:3rem}
+@media(min-width:1024px){.faq-grid{grid-template-columns:repeat(12,1fr);column-gap:2rem}
+  .faq-left{grid-column:1/span 4}.faq-right{grid-column:5/span 8}}
+.faq-row{border-top:1px dashed var(--line)}
+.faq-row button{width:100%;display:flex;justify-content:space-between;align-items:center;
+  gap:2rem;padding-block:2rem;text-align:left}
+.faq-row .q{font-size:1.25rem;font-weight:500}
+@media(min-width:1024px){.faq-row .q{font-size:1.5rem}}
+.faq-row .plus{font-size:1.5rem;flex:none;transition:transform 450ms var(--ease-expo)}
+.faq-row.open .plus{transform:rotate(45deg)}
+.faq-panel{overflow:hidden;height:0;opacity:0;transition:height 550ms var(--ease-expo),opacity 550ms var(--ease-expo)}
+.faq-panel p{padding-bottom:2.5rem;max-width:60ch;font-size:1.125rem;line-height:1.625;color:var(--muted)}
+.faq-panel a{color:var(--accent-2);text-decoration:underline;text-underline-offset:.2em}
+
+/* ============ CONTACT FOOTER (Marcus + Kai ghost wordmark) ============ */
+footer{padding:var(--section) var(--gutter) 0;overflow:hidden}
+footer h2{margin-top:1.5rem;max-width:18ch;font-family:var(--font-display);text-transform:uppercase;
+  line-height:.95;letter-spacing:-.01em;font-size:3.25rem;font-weight:400}
+@media(min-width:640px){footer h2{font-size:7.5rem}}
+footer .lead{margin-top:2rem;max-width:44ch;font-size:1.375rem;line-height:1.45;color:var(--muted)}
+.email-link{margin-top:3rem;display:inline-flex;align-items:baseline;gap:.75rem;font-size:1.75rem;
+  font-weight:600;letter-spacing:-.01em;word-break:break-all;
+  transition:transform 340ms ease-out,color 340ms ease-out}
+@media(min-width:640px){.email-link{font-size:3.25rem;gap:1rem}}
+.email-link .arr{color:var(--accent)}
+.email-link:hover{transform:translateX(14px);color:var(--accent)}
+.ghost{margin-top:6rem;text-align:center;font-family:var(--font-display);font-size:18vw;
+  text-transform:uppercase;line-height:.8;letter-spacing:-.04em;color:rgba(255,255,255,.08);
+  user-select:none;pointer-events:none}
+.footer-bar{margin-top:3rem;border-top:1px dashed var(--line);padding:3rem 0;
+  display:grid;grid-template-columns:1fr;gap:2.5rem}
+@media(min-width:1024px){.footer-bar{grid-template-columns:repeat(12,1fr)}
+  .fb-brand{grid-column:1/span 6}.fb-social{grid-column:7/span 3}.fb-legal{grid-column:10/span 3;text-align:right}}
+.fb-brand .sig{font-family:var(--font-display);font-size:3.25rem;text-transform:uppercase;line-height:1;letter-spacing:-.01em}
+.fb-brand .tag{margin-top:1rem;font-size:.8125rem;text-transform:uppercase;letter-spacing:.22em;color:var(--muted)}
+.fb-social li+li{margin-top:.75rem}
+.fb-social a{display:inline-flex;align-items:center;gap:.75rem;color:var(--muted);transition:color 300ms ease}
+.fb-social a::before{content:"";width:0;height:1px;background:var(--accent);transition:width 400ms var(--ease-expo)}
+.fb-social a:hover{color:var(--foreground)}
+.fb-social a:hover::before{width:1.5rem}
+.fb-legal{font-size:.8125rem;text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;transition-delay:0ms!important}
+  .marquee-track{animation:none}
+  [data-reveal],[data-fade],.word,.line-inner,.hero-desc,.scroll-cue,.hero-portrait{opacity:1;transform:none}
+  .hero-name .ltr{opacity:1;transform:none;animation:none}
+  #preloader{display:none}
+}
+</style>
+
+<!-- ================= PRELOADER ================= -->
+<div id="preloader" aria-hidden="true">
+  <p class="brand">Abdul Wahid</p>
+  <p class="counter"><span id="count">0</span><span class="pct">%</span></p>
+</div>
+
+<!-- ================= NAV ================= -->
+<header>
+  <nav aria-label="Primary">
+    <a class="logo" href="#top" data-scroll><span class="badge">AW</span><span class="name">Abdul Wahid</span></a>
+    <ul class="nav-links">
+      <li><a href="#works" data-scroll>Work</a></li>
+      <li><a href="#about" data-scroll>About</a></li>
+      <li><a href="#process" data-scroll>Process</a></li>
+      <li><a href="#contact" data-scroll>Contact</a></li>
+    </ul>
+    <button class="menu-btn" id="menuOpen" aria-haspopup="true" aria-controls="menu">Menu
+      <span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+  </nav>
+</header>
+
+<!-- ================= MODAL MENU ================= -->
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="panel"></div>
+  <div class="content">
+    <div class="top"><span class="lbl">Menu</span>
+      <button class="close" id="menuClose">Close ✕</button></div>
+    <nav aria-label="Menu">
+      <a href="#works" data-scroll style="--mi:0"><span class="idx">01</span><span class="lbl">Work</span></a>
+      <a href="#about" data-scroll style="--mi:1"><span class="idx">02</span><span class="lbl">About</span></a>
+      <a href="#process" data-scroll style="--mi:2"><span class="idx">03</span><span class="lbl">Process</span></a>
+      <a href="#impact" data-scroll style="--mi:3"><span class="idx">04</span><span class="lbl">Impact</span></a>
+      <a href="#contact" data-scroll style="--mi:4"><span class="idx">05</span><span class="lbl">Contact</span></a>
+    </nav>
+    <div class="bottom">
+      <div><a class="mail" href="mailto:contact@abdulwahid.me">contact@abdulwahid.me</a>
+        <p class="loc">Attock · Pakistan</p></div>
+      <ul class="socials">
+        <li><a href="https://github.com/abduIwahid" target="_blank" rel="noreferrer noopener">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/abdu1wahid" target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hero-top">
+    <h2 class="roles" aria-label="AI/ML Developer, Builder, Student, Contrarian">
+      <span class="line"><span class="line-inner" style="--li:0">AI/ML Developer</span></span>
+      <span class="line"><span class="line-inner" style="--li:1">Builder</span></span>
+      <span class="line"><span class="line-inner" style="--li:2">Student</span></span>
+      <span class="line"><span class="line-inner" style="--li:3">Contrarian</span></span>
+    </h2>
+    <p class="hero-desc">I make the model, then question the result. Explainable ML systems,
+      honest evaluation, and the software around them — built and shipped end to end.</p>
+  </div>
+  <h1 class="hero-name" aria-label="Abdul Wahid">
+    <span class="nline" data-letters style="--ld:0ms">ABDUL</span>
+    <span class="nline" data-letters style="--ld:240ms">WAHID</span>
+  </h1>
+  <div class="hero-portrait"><img src="portrait.png" alt="Abdul Wahid — portrait"></div>
+  <div class="hero-melt"></div>
+  <p class="scroll-cue">Scroll to enter</p>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<section class="marquee" aria-label="Operating principles">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</section>
+
+<!-- ================= STATEMENT ================= -->
+<section class="statement rule-dashed">
+  <div class="inner">
+    <p class="eyebrow" data-fade>The practice</p>
+    <p class="passage" data-words>For two years I have treated models as claims — each one guilty until the evaluation proves it honest. My work is not made by the machine; it is made with it, questioned at every step, then shipped where real people use it.</p>
+    <p class="sig" data-reveal style="--d:400ms">— A.W.</p>
+  </div>
+</section>
+
+<!-- ================= SELECTED WORKS ================= -->
+<section class="works rule-dashed" id="works">
+  <div class="sec-head">
+    <p class="eyebrow" data-fade>Selected works</p>
+    <h2 data-lines>
+      <span class="line"><span class="line-inner" style="--li:0">Work you can look</span></span>
+      <span class="line"><span class="line-inner" style="--li:1">under the <span class="accent-serif">hood</span> of.</span></span>
+    </h2>
+  </div>
+  <div class="works-grid" id="worksGrid"></div>
+</section>
+
+<!-- ================= PRINCIPLES ================= -->
+<section class="principles rule-dashed">
+  <div class="sec-head">
+    <p class="eyebrow" data-fade>Working principles</p>
+    <h2 data-lines>
+      <span class="line"><span class="line-inner" style="--li:0">Four rules the</span></span>
+      <span class="line"><span class="line-inner" style="--li:1">studio runs on.</span></span>
+    </h2>
+  </div>
+  <div class="principles-grid">
+    <article class="principle" data-reveal style="--d:0ms">
+      <span class="idx">01</span><h3>Measure what matters</h3>
+      <p>Choose evaluation criteria that reflect the actual problem. A headline metric is a starting point, not a conclusion.</p>
+    </article>
+    <article class="principle" data-reveal style="--d:90ms">
+      <span class="idx">02</span><h3>Explain the limits</h3>
+      <p>Show assumptions, weak spots, and the difference between a prototype and a validated system.</p>
+    </article>
+    <article class="principle" data-reveal style="--d:180ms">
+      <span class="idx">03</span><h3>Ship the whole system</h3>
+      <p>A model nobody can run, inspect or question is a demo, not a product.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about rule-dashed" id="about">
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="eyebrow" data-fade>About</p>
+      <h2 data-lines>
+        <span class="line"><span class="line-inner" style="--li:0">Curious about the model.</span></span>
+        <span class="line"><span class="line-inner" style="--li:1">Serious about the <span class="accent-serif">system.</span></span></span>
+      </h2>
+    </div>
+    <div class="about-right">
+      <p data-words>I am a 5th-semester BS Artificial Intelligence student at COMSATS University Islamabad, Attock Campus, with a CGPA of 3.46/4.00. I build machine-learning systems where the explanation matters as much as the prediction.</p>
+      <p data-words>As an ML intern at Ezitech Institute (Jul–Sep 2026) I built WhyRisk end to end: model benchmarking, SHAP explanations, MLflow tracking and FastAPI serving. Since then every project ships the whole system — model, interface, and the honest numbers behind it.</p>
+    </div>
+  </div>
+  <dl class="facts" data-reveal>
+    <div><dt>Based</dt><dd>Attock · Pakistan</dd></div>
+    <div><dt>Degree</dt><dd>BS Artificial Intelligence</dd></div>
+    <div><dt>CGPA</dt><dd>3.46/4.00</dd></div>
+    <div><dt>Internship</dt><dd>Ezitech Institute</dd></div>
+  </dl>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process rule-dashed" id="process">
+  <div class="process-grid">
+    <div class="process-left"><div class="process-sticky">
+      <div class="sec-head">
+        <p class="eyebrow" data-fade>The studio process</p>
+        <h2 data-lines>
+          <span class="line"><span class="line-inner" style="--li:0">From data</span></span>
+          <span class="line"><span class="line-inner" style="--li:1">to <span class="accent-serif">deployed.</span></span></span>
+        </h2>
+      </div>
+    </div></div>
+    <ol class="process-right">
+      <li class="step" data-reveal><span class="idx">01</span><div class="body">
+        <h3>Frame the problem</h3>
+        <p>Start from the decision the model must support, not the dataset that happens to be available.</p></div></li>
+      <li class="step" data-reveal><span class="idx">02</span><div class="body">
+        <h3>Build the model</h3>
+        <p>Benchmark honestly, tune by hand, and keep the pipeline reproducible from day one.</p></div></li>
+      <li class="step" data-reveal><span class="idx">03</span><div class="body">
+        <h3>Question the result</h3>
+        <p>SHAP explanations, weak-spot analysis, and evaluation that reflects the real problem.</p></div></li>
+      <li class="step" data-reveal><span class="idx">04</span><div class="body">
+        <h3>Ship the system</h3>
+        <p>FastAPI serving, a real interface, and documentation someone else can inspect and run.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section class="impact rule-dashed" id="impact">
+  <div class="sec-head">
+    <p class="eyebrow" data-fade>By the numbers</p>
+    <h2 data-lines><span class="line"><span class="line-inner" style="--li:0">Two years, <span class="accent-serif">measured.</span></span></span></h2>
+  </div>
+  <dl class="stats">
+    <div class="stat" data-reveal style="--d:0ms"><dd class="fig">98.97%</dd><dt class="lbl">DigitNet MNIST accuracy</dt></div>
+    <div class="stat" data-reveal style="--d:110ms"><dd class="fig">0.83</dd><dt class="lbl">Best AUC-ROC</dt></div>
+    <div class="stat" data-reveal style="--d:220ms"><dd class="fig">15</dd><dt class="lbl">Projects documented</dt></div>
+    <div class="stat" data-reveal style="--d:330ms"><dd class="fig">3.46</dd><dt class="lbl">CGPA</dt></div>
+  </dl>
+</section>
+
+<!-- ================= COMMUNITY ================= -->
+<section class="community rule-dashed">
+  <div class="sec-head">
+    <p class="eyebrow" data-fade>Exhibited &amp; collected</p>
+    <h2 data-lines><span class="line"><span class="line-inner" style="--li:0">Shown in good <span class="accent-serif">company.</span></span></span></h2>
+  </div>
+  <ul>
+    <li data-reveal style="--d:0ms"><span class="idx">01</span><span class="venue">Cloud DevFest 2026</span></li>
+    <li data-reveal style="--d:80ms"><span class="idx">02</span><span class="venue">COMBITS HackSphere '26</span></li>
+    <li data-reveal style="--d:160ms"><span class="idx">03</span><span class="venue">MTM Hackathon '26</span></li>
+    <li data-reveal style="--d:0ms"><span class="idx">04</span><span class="venue">GDG On Campus AI/ML Team</span></li>
+    <li data-reveal style="--d:80ms"><span class="idx">05</span><span class="venue">DeepBuild Hackathon</span></li>
+  </ul>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq rule-dashed">
+  <div class="faq-grid">
+    <div class="faq-left">
+      <div class="sec-head">
+        <p class="eyebrow" data-fade>Questions</p>
+        <h2 data-lines><span class="line"><span class="line-inner" style="--li:0">Before you <span class="accent-serif">ask.</span></span></span></h2>
+      </div>
+    </div>
+    <div class="faq-right" id="faqList">
+      <div class="faq-row" data-reveal style="--d:0ms">
+        <h3><button aria-expanded="false"><span class="q">Are you open to internships?</span><span class="plus" aria-hidden="true">+</span></button></h3>
+        <div class="faq-panel" role="region"><p>Yes — I am looking for a machine-learning internship for Summer 2027, onsite in Islamabad preferred, and I am open to research collaboration in the meantime.</p></div>
+      </div>
+      <div class="faq-row" data-reveal style="--d:80ms">
+        <h3><button aria-expanded="false"><span class="q">What do you build with?</span><span class="plus" aria-hidden="true">+</span></button></h3>
+        <div class="faq-panel" role="region"><p>Python, LightGBM, SHAP and FastAPI on the model side; Next.js and Supabase for the product around it. MLflow for tracking, Docker for serving.</p></div>
+      </div>
+      <div class="faq-row" data-reveal style="--d:160ms">
+        <h3><button aria-expanded="false"><span class="q">Can I see the code?</span><span class="plus" aria-hidden="true">+</span></button></h3>
+        <div class="faq-panel" role="region"><p>Everything documented here is on <a href="https://github.com/abduIwahid" target="_blank" rel="noreferrer noopener">GitHub</a> — models, evaluation notebooks, and the software around them.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= CONTACT FOOTER ================= -->
+<footer class="rule-dashed" id="contact">
+  <p class="eyebrow" data-fade>Let's build</p>
+  <h2 data-lines>
+    <span class="line"><span class="line-inner" style="--li:0">Have a problem</span></span>
+    <span class="line"><span class="line-inner" style="--li:1">worth thinking</span></span>
+    <span class="line"><span class="line-inner" style="--li:2">through?</span></span>
+  </h2>
+  <p class="lead" data-reveal>That's usually where I start. I read every message I'm sent.</p>
+  <a class="email-link" href="mailto:contact@abdulwahid.me" data-reveal>contact@abdulwahid.me <span class="arr">↗</span></a>
+  <div class="ghost" aria-hidden="true" data-fade>WAHID</div>
+  <div class="footer-bar">
+    <div class="fb-brand">
+      <p class="sig">Abdul Wahid</p>
+      <p class="tag">Make the model. Question the result.</p>
+    </div>
+    <nav class="fb-social" aria-label="Social">
+      <ul>
+        <li><a href="https://github.com/abduIwahid" target="_blank" rel="noreferrer noopener">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/abdu1wahid" target="_blank" rel="noreferrer noopener">LinkedIn</a></li>
+        <li><a href="mailto:contact@abdulwahid.me">Email</a></li>
+      </ul>
+    </nav>
+    <p class="fb-legal">© 2026 Abdul Wahid. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Adaptive grid scale-up above 1920 (Marcus) */
+function applyAdaptiveGrid(){
+  var w = innerWidth, FONT_BASE = 16, BASE_W = 1920, COEF = 0.6666;
+  var reduction = ((BASE_W - w) / BASE_W) * 100 * COEF;
+  var size = FONT_BASE - (FONT_BASE * reduction) / 100;
+  if (size > FONT_BASE) document.documentElement.style.fontSize = size + 'px';
+  else document.documentElement.style.removeProperty('font-size');
+}
+applyAdaptiveGrid(); addEventListener('resize', applyAdaptiveGrid);
+
+/* Hero name letter split */
+document.querySelectorAll('[data-letters]').forEach(function(line){
+  var text = line.textContent; line.textContent = '';
+  text.split('').forEach(function(ch, i){
+    var s = document.createElement('span');
+    s.className = 'ltr'; s.textContent = ch; s.style.setProperty('--i', i);
+    line.appendChild(s);
+  });
+});
+
+/* Marquee (Marcus, doubled track) */
+var words = ['Build Bold','Ship The Future','Think In Decades','Bet On People','Question The Result'];
+var track = document.getElementById('marqueeTrack');
+var html = '';
+for (var r = 0; r < 2; r++) words.forEach(function(w){
+  html += '<span class="item">' + w + '<span class="dot"></span></span>';
+});
+track.innerHTML = html;
+
+/* Works data + liquid plates (Kai zig-zag, Marcus LiquidImage) */
+var works = [
+  {title:'WhyRisk', year:'2026', medium:'Explainable healthcare risk platform — three LightGBM models, SHAP explanations',
+   tags:'Python · LightGBM · SHAP · FastAPI', url:'https://whyrisk.vercel.app/welcome'},
+  {title:'Apna Kiryana', year:'2026', medium:'WhatsApp ordering for a kiryana store — text, voice, photo of a list',
+   tags:'Python · Groq · Whisper · Next.js', url:'https://apna-kiryana.vercel.app'},
+  {title:'Study Hub', year:'2026', medium:'Course material platform used by the whole FA24-BAI cohort',
+   tags:'Next.js · Supabase · Gemini', url:'https://fa24-bai.vercel.app'},
+  {title:'Plan Banao', year:'2026', medium:'Scattered messages in, one validated hackathon plan out',
+   tags:'Python · Groq · JavaScript', url:'https://planbanao.vercel.app'}
+];
+var grid = document.getElementById('worksGrid');
+works.forEach(function(w, i){
+  var shot = 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(w.url) + '?w=1200';
+  var art = document.createElement('article');
+  art.className = 'work'; art.setAttribute('data-reveal','');
+  art.innerHTML =
+    '<figure class="liquid" data-liquid>' +
+      '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liq' + i + '">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/></filter></svg>' +
+      '<img src="' + shot + '" alt="' + w.title + ' — ' + w.medium + '" loading="lazy" style="filter:url(#liq' + i + ')">' +
+      '<div class="veil"></div><div class="glow"></div><div class="vignette"></div>' +
+    '</figure>' +
+    '<figcaption><div><h3>' + w.title + '</h3><p class="medium">' + w.medium + '</p>' +
+    '<p class="tags">' + w.tags + '</p></div><span class="year">' + w.year + '</span></figcaption>';
+  grid.appendChild(art);
+});
+
+/* Liquid hover ramp (imperative attr animation, spring-ish) */
+if (matchMedia('(hover:hover) and (min-width:769px)').matches && !reduced){
+  document.querySelectorAll('[data-liquid]').forEach(function(fig){
+    var turb = fig.querySelector('feTurbulence'), disp = fig.querySelector('feDisplacementMap');
+    var cur = {scale:1, freq:0.009}, target = {scale:1, freq:0.009}, raf = null;
+    function tick(){
+      cur.scale += (target.scale - cur.scale) * 0.08;
+      cur.freq  += (target.freq  - cur.freq)  * 0.08;
+      disp.setAttribute('scale', cur.scale.toFixed(2));
+      turb.setAttribute('baseFrequency', cur.freq.toFixed(4));
+      if (Math.abs(target.scale - cur.scale) > 0.05) raf = requestAnimationFrame(tick);
+      else raf = null;
+    }
+    function go(s, f){ target = {scale:s, freq:f}; if (!raf) raf = requestAnimationFrame(tick); }
+    fig.addEventListener('pointerenter', function(){ go(28, 0.022); });
+    fig.addEventListener('pointerleave', function(){ go(1, 0.009); });
+  });
+}
+
+/* Word split for word-reveal blocks */
+document.querySelectorAll('[data-words]').forEach(function(el){
+  var wordsArr = el.textContent.trim().split(/\s+/);
+  el.textContent = '';
+  wordsArr.forEach(function(w, i){
+    var s = document.createElement('span');
+    s.className = 'word'; s.textContent = w; s.style.setProperty('--wi', i);
+    el.appendChild(s); el.appendChild(document.createTextNode(' '));
+  });
+});
+
+/* In-view reveals, once (Kai/Marcus) */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if (e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); }
+  });
+}, {threshold:0, rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('[data-reveal],[data-fade],[data-words],[data-lines]')
+  .forEach(function(el){ io.observe(el); });
+
+/* Works parallax scrub (desktop) */
+if (matchMedia('(min-width:1024px)').matches && !reduced){
+  var plates = Array.prototype.slice.call(document.querySelectorAll('.work figure.liquid'));
+  var ticking = false;
+  function parallax(){
+    ticking = false;
+    var vh = innerHeight, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    plates.forEach(function(p){
+      var r = p.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      var prog = (vh - r.top) / (vh + r.height);       /* 0 entering → 1 leaving */
+      var y = (2.5 - prog * 5) * rem;                   /* +2.5rem → -2.5rem */
+      p.style.transform = 'translateY(' + y.toFixed(1) + 'px)';
+    });
+  }
+  addEventListener('scroll', function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(parallax); }
+  }, {passive:true});
+  parallax();
+}
+
+/* Modal menu (Kai) + scroll lock */
+var menu = document.getElementById('menu');
+function setMenu(open){
+  menu.classList.toggle('open', open);
+  document.documentElement.classList.toggle('locked', open);
+  if (window.__lenis){ open ? window.__lenis.stop() : window.__lenis.start(); }
+}
+document.getElementById('menuOpen').addEventListener('click', function(){ setMenu(true); });
+document.getElementById('menuClose').addEventListener('click', function(){ setMenu(false); });
+addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+
+/* Anchor scroll (Lenis if present) */
+document.querySelectorAll('[data-scroll]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var id = a.getAttribute('href');
+    if (!id || id.charAt(0) !== '#') return;
+    var target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault(); setMenu(false);
+    if (window.__lenis) window.__lenis.scrollTo(target);
+    else target.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+  });
+});
+
+/* FAQ accordion (Kai) */
+document.querySelectorAll('.faq-row').forEach(function(row){
+  var btn = row.querySelector('button'), panel = row.querySelector('.faq-panel');
+  btn.addEventListener('click', function(){
+    var open = row.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    panel.style.height = open ? panel.scrollHeight + 'px' : '0px';
+    panel.style.opacity = open ? '1' : '0';
+  });
+});
+
+/* Preloader (Marcus): count 2000ms → fade → wipe 650ms → hero reveal */
+var pre = document.getElementById('preloader'), count = document.getElementById('count');
+function finishLoad(){
+  document.body.classList.add('loaded');
+  if (window.__lenis) window.__lenis.start();
+}
+if (reduced){
+  pre.classList.add('done'); finishLoad();
+} else {
+  document.documentElement.classList.add('locked');
+  if (window.__lenis) window.__lenis.stop();
+  var t0 = performance.now(), DUR = 2000;
+  (function step(now){
+    var p = Math.min((now - t0) / DUR, 1);
+    count.textContent = Math.round(p * 100);
+    if (p < 1) requestAnimationFrame(step);
+    else {
+      pre.classList.add('fading');
+      setTimeout(function(){
+        pre.classList.add('wipe'); finishLoad();
+        document.documentElement.classList.remove('locked');
+        setTimeout(function(){ pre.classList.add('done'); }, 700);
+      }, 500);
+    }
+  })(t0);
+}
+})();
+</script>
+
+<script type="importmap">
+{"imports":{
+  "lenis":"https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs",
+  "animejs":"https://cdn.jsdelivr.net/npm/animejs@4/+esm",
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+}}
+</script>
+<script type="module">
+/* Lenis smooth scroll */
+try {
+  const { default: Lenis } = await import('lenis');
+  const lenis = new Lenis({ smoothWheel: true });
+  window.__lenis = lenis;
+  if (!document.body.classList.contains('loaded')) lenis.stop();
+  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+} catch (e) { /* native scroll fallback */ }
+
+/* anime.js physics: portrait spring settle + stat count-up on view */
+try {
+  const { animate, spring } = await import('animejs');
+  const portrait = document.querySelector('.hero-portrait img');
+  if (portrait && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    animate(portrait, {
+      translateY: [{ from: '4rem', to: '0rem' }],
+      duration: 1400, delay: 300,
+      ease: spring({ mass: 1, stiffness: 90, damping: 14 })
+    });
+  }
+} catch (e) { /* CSS motion already covers it */ }
+
+/* Three.js particle field (Lumora-style 3D, hero) */
+try {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const THREE = await import('three');
+    const canvas = document.getElementById('gl');
+    const hero = document.querySelector('.hero');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
+    camera.position.z = 14;
+    const N = 900, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+    const orange = new THREE.Color('#e8641b'), white = new THREE.Color('#f3f1ea');
+    for (let i = 0; i < N; i++) {
+      pos[i*3]   = (Math.random() - 0.5) * 34;
+      pos[i*3+1] = (Math.random() - 0.5) * 20;
+      pos[i*3+2] = (Math.random() - 0.5) * 12;
+      const c = Math.random() < 0.35 ? orange : white;
+      col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const points = new THREE.Points(geo, new THREE.PointsMaterial({
+      size: 0.07, vertexColors: true, transparent: true, opacity: 0.75, depthWrite: false
+    }));
+    scene.add(points);
+    let mx = 0, my = 0, tx = 0, ty = 0;
+    addEventListener('pointermove', (e) => {
+      tx = (e.clientX / innerWidth - 0.5) * 1.6;
+      ty = (e.clientY / innerHeight - 0.5) * 1.0;
+    }, { passive: true });
+    function resize() {
+      const w = hero.clientWidth, h = hero.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    resize(); addEventListener('resize', resize);
+    (function loop(t) {
+      requestAnimationFrame(loop);
+      if (scrollY > hero.offsetHeight * 1.2) return;
+      mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+      const prog = Math.min(scrollY / Math.max(hero.offsetHeight, 1), 1);
+      points.rotation.y = t * 0.00003 + mx * 0.35 + prog * 0.9;
+      points.rotation.x = my * 0.25 + prog * 0.5;
+      camera.position.y = -prog * 3;
+      renderer.render(scene, camera);
+    })(0);
+  }
+} catch (e) { /* hero stands without WebGL */ }
+</script>
+</body>
+</html>
