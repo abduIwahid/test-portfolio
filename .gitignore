@@ -1,0 +1,14 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / tooling
+.vscode/
+.idea/
+.kiro/
+*.swp
+*~
+
+# Local scratch
+*.log
