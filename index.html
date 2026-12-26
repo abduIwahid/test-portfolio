@@ -1106,7 +1106,8 @@ var works = [
 ];
 var grid = document.getElementById('worksGrid');
 works.forEach(function(w, i){
-  var shot = 'https://s0.wp.com/mshots/v1/' + encodeURIComponent(w.url) + '?w=1200';
+  var SHOT_OVERRIDE = { 'https://whyrisk.vercel.app/welcome': 'shots/whyrisk.jpg', 'https://apna-kiryana.vercel.app': 'shots/apna-kiryana.jpg' };
+  var shot = SHOT_OVERRIDE[w.url] || ('https://s0.wp.com/mshots/v1/' + encodeURIComponent(w.url) + '?w=1200');
   var art = document.createElement('article');
   art.className = 'work'; art.setAttribute('data-reveal','');
   art.innerHTML =
